@@ -13,6 +13,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9883814622945775" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
 <style>
 :root {
   --bg: #F7F3EC; --bg-card: #FDFAF6; --bg-hero: #12102A;
@@ -414,39 +415,191 @@ var changeBtn  = document.getElementById('changeBtn');
 var stepEl     = document.getElementById('loadStep');
 var adMid      = document.getElementById('adMid');
 
-var steps = [
-  '이마 · 눈썹 · 눈 분석 중',
-  '코 · 광대 · 귀 분석 중',
-  '입 · 턱 · 인중 분석 중',
-  '주역 괘상 대입 중',
-  '분석 결과 정리 중…'
+// ── face-api.js ──────────────────────────────────────────────────
+var MODEL_URL = 'https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@0.22.2/weights';
+var modelsLoaded = false;
+
+async function ensureModels() {
+  if (modelsLoaded) return;
+  stepEl.textContent = 'AI 모델 로딩 중… (최초 1회, 약 15초)';
+  await Promise.all([
+    faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+    faceapi.nets.faceLandmark68TinyNet.loadFromUri(MODEL_URL),
+    faceapi.nets.ageGenderNet.loadFromUri(MODEL_URL),
+  ]);
+  modelsLoaded = true;
+}
+
+function getMeasurements(landmarks) {
+  var p = landmarks.positions;
+  var faceW = Math.abs(p[16].x - p[0].x) || 1;
+  var browTop = Math.min(p[17].y,p[18].y,p[19].y,p[20].y,p[21].y,p[22].y,p[23].y,p[24].y,p[25].y,p[26].y);
+  var noseTop = p[27].y, noseBot = p[33].y, chinBot = p[8].y;
+  var faceH = Math.abs(chinBot - noseTop) || 1;
+  var lEyeW = Math.abs(p[39].x-p[36].x), rEyeW = Math.abs(p[45].x-p[42].x);
+  var eyeW  = (lEyeW+rEyeW)/2 || 1;
+  return {
+    foreheadR: Math.abs(browTop-noseTop)/faceH,
+    lowerR:    Math.abs(chinBot-noseBot)/faceH,
+    noseR:     Math.abs(p[35].x-p[31].x)/(Math.abs(p[33].y-p[27].y)||1),
+    eyeR:      eyeW/faceW,
+    eyeGapR:   Math.abs(p[42].x-p[39].x)/faceW,
+    browR:     ((Math.abs(p[21].x-p[17].x)+Math.abs(p[26].x-p[22].x))/2)/eyeW,
+    jawR:      Math.abs(p[16].x-p[0].x)/(Math.abs(p[14].x-p[2].x)||1),
+    lipR:      Math.abs(p[54].x-p[48].x)/faceW,
+    philtrum:  Math.abs(p[51].y-p[33].y),
+  };
+}
+
+var MBTI_NAMES = {
+  INTJ:'전략가',INTP:'논리술사',ENTJ:'통솔자',ENTP:'변론가',
+  INFJ:'옹호자',INFP:'중재자',ENFJ:'선도자',ENFP:'활동가',
+  ISTJ:'현실주의자',ISFJ:'수호자',ESTJ:'경영자',ESFJ:'집정관',
+  ISTP:'만능재주꾼',ISFP:'모험가',ESTP:'사업가',ESFP:'연예인'
+};
+var MBTI_DESC = {
+  INTJ:'독립적이고 전략적인 사고의 소유자',INTP:'논리와 분석을 즐기는 사색가',
+  ENTJ:'목표 지향적인 타고난 리더',ENTP:'창의적이고 토론을 즐기는 발명가',
+  INFJ:'깊은 통찰력을 가진 조용한 이상주의자',INFP:'진정성을 추구하는 열정적인 중재자',
+  ENFJ:'타인의 성장을 돕는 카리스마 있는 리더',ENFP:'열정적이고 창의적인 자유로운 영혼',
+  ISTJ:'책임감 있고 꼼꼼한 현실주의자',ISFJ:'세심하고 헌신적인 수호자',
+  ESTJ:'체계적이고 실용적인 관리자',ESFJ:'사교적이고 배려심 깊은 집정관',
+  ISTP:'논리적이고 융통성 있는 만능재주꾼',ISFP:'조화를 추구하는 온화한 모험가',
+  ESTP:'현실적이고 에너지 넘치는 사업가',ESFP:'즉흥적이고 활기찬 연예인형'
+};
+var HEXAGRAMS = [
+  {name:'山火賁 (22괘)',sub:'산화비 · 꾸밈과 문명의 괘',desc:'창의성과 미적 감각이 뛰어나 예술·문화 분야에서 성과를 거두게 됨을 암시합니다. 겉모습보다 내면을 가꾸는 데 집중하면 큰 성취를 이룰 수 있습니다.'},
+  {name:'地澤臨 (19괘)',sub:'지택림 · 임함과 성장의 괘',desc:'큰 성장과 번영의 기운이 있습니다. 현재의 노력이 풍성한 결실을 맺을 것임을 암시합니다. 지금이 기반을 다질 최적의 시기입니다.'},
+  {name:'雷天大壯 (34괘)',sub:'뇌천대장 · 강건함의 괘',desc:'강한 에너지와 추진력이 넘치는 상입니다. 단, 과도한 자신감은 역효과를 낳을 수 있으니 절제와 균형이 필요합니다.'},
+  {name:'水火旣濟 (63괘)',sub:'수화기제 · 완성과 균형의 괘',desc:'지금까지의 노력이 결실을 맺고 완성에 이르는 상입니다. 균형 있는 삶을 유지하는 것이 핵심이며, 현재 상태를 잘 지키는 것이 중요합니다.'},
+  {name:'澤山咸 (31괘)',sub:'택산함 · 감응과 인연의 괘',desc:'마음이 통하는 귀한 인연을 만날 운이 있습니다. 감성이 풍부하고 타인의 마음을 잘 이해하여 소중한 관계를 이어나가는 상입니다.'},
+  {name:'火地晉 (35괘)',sub:'화지진 · 전진과 발전의 괘',desc:'밝은 태양이 떠오르듯 점진적으로 발전하는 상입니다. 꾸준한 노력으로 사회적 지위가 높아지며, 주변의 인정을 받게 됩니다.'},
+  {name:'天風姤 (44괘)',sub:'천풍구 · 만남과 변화의 괘',desc:'새로운 인연과 기회가 예상치 않은 곳에서 찾아오는 시기입니다. 변화에 열린 자세를 유지하고 새로운 도전을 두려워하지 마십시오.'},
+  {name:'風水渙 (59괘)',sub:'풍수환 · 흩어짐과 소통의 괘',desc:'막힌 것이 풀리고 소통이 원활해지는 시기입니다. 협력과 나눔을 통해 더 큰 가치를 만들 수 있으며, 고집을 내려놓는 것이 도움이 됩니다.'},
 ];
 
+function buildAnalysis(m, age) {
+  var fore=m.foreheadR, low=m.lowerR, nr=m.noseR, er=m.eyeR, eg=m.eyeGapR, br=m.browR, jr=m.jawR, lr=m.lipR;
+  var mbti = (eg>0.19?'E':'I')+(fore>0.22?'N':'S')+(lr>0.42?'F':'T')+(jr>0.88?'J':'P');
+  var hexIdx = Math.abs(Math.floor((fore+nr+eg+low)*10)) % HEXAGRAMS.length;
+  return {
+    earlyMain: fore>0.26?'이마가 넓고 발달하여 초년 운이 강합니다. 부모의 덕이 풍성하고 어린 시절 풍요로운 환경에서 성장할 상입니다.'
+      :fore>0.20?'이마가 균형있게 발달하여 초년기에 안정된 성장을 하는 상입니다. 꾸준한 노력으로 차근차근 기반을 쌓아 나갑니다.'
+      :'이마가 좁아 초년기에 스스로 개척하는 힘이 필요한 상입니다. 단, 의지와 근성이 강하여 어려움을 이겨낼 수 있습니다.',
+    earlyRel: br>1.5?'눈썹이 길고 아름답게 뻗어 있어 형제·자매와 우애가 깊고 귀인의 도움을 받는 운이 강합니다.'
+      :br>1.2?'눈썹이 적당하여 주변 사람들과 무난하게 어울리는 편입니다. 성실한 태도로 신뢰를 얻는 타입입니다.'
+      :'눈썹이 짧아 독립적인 성향이 강하며, 소수의 깊은 관계를 선호하는 타입입니다.',
+    earlyJob: er>0.16?'눈이 크고 선명하여 감수성과 창의력이 풍부합니다. 예술·문화·미디어 분야와 인연이 깊습니다.'
+      :er>0.12?'눈이 균형있어 다양한 분야에서 고루 능력을 발휘할 수 있습니다. 학업운이 있어 학창 시절 두각을 나타낼 수 있습니다.'
+      :'눈이 날카롭고 집중적이어서 분석력과 전문성이 뛰어납니다. 기술·연구·전문직에서 두각을 나타낼 수 있습니다.',
+    midMain: nr<0.70?'코가 오뚝하고 콧방울이 적당히 풍성하여 재물이 모이는 상입니다. 중년에 경제적 안정을 충분히 이룰 수 있습니다.'
+      :nr<0.90?'코가 균형있게 발달하여 꾸준한 노력으로 재물을 쌓아가는 타입입니다. 무리한 투자보다 안정적인 축적 전략이 유리합니다.'
+      :'콧방울이 넓은 편으로 씀씀이가 크고 베푸는 타입입니다. 나눔과 사람 투자로 오히려 더 큰 복이 돌아옵니다.',
+    midRel: eg>0.20?'미간이 넓어 포용력과 사고의 유연성이 뛰어납니다. 카리스마 있는 리더십으로 많은 사람을 이끄는 위치에 서게 됩니다.'
+      :eg>0.16?'미간이 균형있어 사교성과 집중력의 균형이 좋습니다. 조직 내에서 신뢰받는 중간 관리자형 역할을 잘 소화합니다.'
+      :'미간이 좁아 집중력과 추진력이 강합니다. 목표 지향적 성향으로 한 분야에서 전문가로 인정받는 길이 맞습니다.',
+    midJob: jr>0.92?'광대뼈와 턱이 균형있게 발달하여 사회적 활동력이 강합니다. 직장이나 사업에서 중요한 위치에 오를 수 있는 귀한 상입니다.'
+      :jr>0.84?'얼굴 윤곽이 부드러워 협력적이고 친근한 인상입니다. 조화로운 대인관계로 조직 내 신뢰를 얻는 타입입니다.'
+      :'턱 선이 갸름하여 섬세하고 감수성이 풍부한 인상입니다. 창의적이고 예술적인 분야에서 빛을 발합니다.',
+    lateMain: low>0.42?'턱이 넓고 단단하여 말년에 안정된 생활을 누릴 상입니다. 노후에 풍족하고 여유로운 삶을 기대할 수 있습니다.'
+      :low>0.33?'턱이 균형있어 말년에 안정된 삶을 누릴 수 있습니다. 가족의 도움을 받으며 평온한 노후를 보낼 상입니다.'
+      :'턱이 가늘어 말년에도 활동적이고 자유로운 삶을 추구하는 타입입니다. 꾸준한 건강 관리가 중요합니다.',
+    lateRel: m.philtrum>18?'인중이 길고 선명하여 자녀의 덕이 있고 말년에 가족의 사랑을 풍성하게 받습니다.'
+      :m.philtrum>10?'인중이 적당하여 자녀 및 가족과 원만한 관계를 유지하며 말년을 보낼 수 있습니다.'
+      :'인중이 짧아 독립심이 강하며, 말년에 사회적 활동을 통해 활기를 유지하는 것이 좋습니다.',
+    lateJob: '후배를 가르치거나 멘토 역할을 하며 사회적 가치를 나누게 됩니다. 은퇴 이후에도 사회적 명성이 유지될 수 있습니다.',
+    mbti: mbti,
+    mbtiName: MBTI_NAMES[mbti]||mbti,
+    mbtiDesc: MBTI_DESC[mbti]||'',
+    hex: HEXAGRAMS[hexIdx],
+    wealthTip: nr<0.75?'코가 오뚝하여 금성(金星) 부위가 발달한 상입니다. 콧방울 마사지로 재물 기운을 더욱 활성화하세요.'
+      :'콧방울 부위를 매일 아침 부드럽게 마사지하여 금성 부위를 활성화하는 것이 특히 중요합니다.',
+    hairstyle: fore>0.26?'이마가 넓은 편이므로 헤어라인에 볼륨을 주거나 뱅 헤어로 이마를 약간 가려주면 얼굴 균형이 잡힙니다.'
+      :fore>0.20?'이마가 균형있으므로 다양한 헤어스타일이 잘 어울립니다. 자연스럽게 이마를 드러내는 스타일을 추천합니다.'
+      :'이마가 좁은 편이므로 이마를 드러내는 헤어스타일로 넓어 보이게 연출하면 인상이 밝아집니다.',
+    eyeStyle: er>0.15?'눈이 크고 선명하여 자연스러운 아이라인만으로도 충분히 매력적입니다. 과도한 아이 메이크업보다 속눈썹 강조를 추천합니다.'
+      :er>0.12?'눈이 균형있어 아이라인을 적당히 강조하면 카리스마 있는 인상을 연출할 수 있습니다.'
+      :'눈을 더 크게 연출하고 싶다면 아이라인과 아이섀도로 눈매를 돋보이게 하면 인상이 강해집니다.',
+    cheekStyle: jr>0.92?'얼굴이 각진 편이므로 살짝 쉐이딩을 넣어 갸름하고 부드러운 인상을 연출하세요.'
+      :'얼굴형이 부드러워 하이라이터로 얼굴 중앙을 밝혀주는 것만으로도 화사한 인상이 됩니다.',
+    lipStyle: lr>0.42?'입술이 도톰한 편이므로 누드·코럴 계열 색상이 잘 어울립니다.'
+      :'입술이 얇은 편이므로 립라이너로 살짝 크게 그린 후 선명한 색상을 올리면 더욱 볼륨감 있어 보입니다.',
+    ageNote: age?'추정 나이: 약 '+Math.round(age)+'세':''
+  };
+}
+
+var HEX_LINES = '<div style="height:6px;width:80%;background:var(--accent);border-radius:3px;"></div>'
+  +'<div style="display:flex;width:80%;gap:20%;"><div style="height:6px;flex:1;background:var(--accent);border-radius:3px;"></div><div style="height:6px;flex:1;background:var(--accent);border-radius:3px;"></div></div>'
+  +'<div style="height:6px;width:80%;background:var(--accent);border-radius:3px;"></div>'
+  +'<div style="height:6px;width:80%;background:var(--accent);border-radius:3px;"></div>'
+  +'<div style="display:flex;width:80%;gap:20%;"><div style="height:6px;flex:1;background:var(--accent);border-radius:3px;"></div><div style="height:6px;flex:1;background:var(--accent);border-radius:3px;"></div></div>'
+  +'<div style="height:6px;width:80%;background:var(--accent);border-radius:3px;"></div>';
+
+function updateSections(a) {
+  document.querySelector('#sec1 .sec-body').innerHTML =
+    '<div class="stage stage-a"><p class="stage-label">초년운 (1세 ~ 30세)</p><p class="stage-text">'+a.earlyMain+'</p>'
+    +'<div class="sub-row"><p class="sub-row-title">&#128101; 사람들과의 관계</p><p class="sub-row-body">'+a.earlyRel+'</p></div>'
+    +'<div class="sub-row"><p class="sub-row-title">&#128188; 직업운</p><p class="sub-row-body">'+a.earlyJob+'</p></div></div>'
+    +'<div class="stage stage-b"><p class="stage-label">중년운 (31세 ~ 55세)</p><p class="stage-text">'+a.midMain+'</p>'
+    +'<div class="sub-row"><p class="sub-row-title">&#128101; 사람들과의 관계</p><p class="sub-row-body">'+a.midRel+'</p></div>'
+    +'<div class="sub-row"><p class="sub-row-title">&#128188; 직업운</p><p class="sub-row-body">'+a.midJob+'</p></div></div>'
+    +'<div class="stage stage-c"><p class="stage-label">말년운 (56세 이후)</p><p class="stage-text">'+a.lateMain+'</p>'
+    +'<div class="sub-row"><p class="sub-row-title">&#128101; 사람들과의 관계</p><p class="sub-row-body">'+a.lateRel+'</p></div>'
+    +'<div class="sub-row"><p class="sub-row-title">&#128188; 직업운</p><p class="sub-row-body">'+a.lateJob+'</p></div></div>';
+
+  document.querySelector('#sec2 .sec-body').innerHTML =
+    '<div class="mbti-box"><div class="mbti-code">'+a.mbti+'</div>'
+    +'<div><div class="mbti-name">'+a.mbtiName+'형</div><div class="mbti-desc">'+a.mbtiDesc+'</div></div></div>'
+    +'<p class="mbti-reason">얼굴 비율 측정에 기반한 MBTI 예측입니다.'+(a.ageNote?' <strong>'+a.ageNote+'</strong> ·':'')+' 이목구비 비율로 판단한 참고용 결과입니다.</p>'
+    +'<p style="font-size:0.74rem;color:var(--fg-light);margin-top:0.6rem;">※ 외형적 특징을 기반으로 한 참고용 예측입니다. 정확한 MBTI는 공식 검사를 이용하세요.</p>';
+
+  document.querySelector('#sec3 .sec-body').innerHTML =
+    '<div class="hex-box"><div style="display:flex;flex-direction:column-reverse;gap:7px;align-items:center;margin:0 auto 0.7rem;width:72px;">'+HEX_LINES+'</div>'
+    +'<div class="hex-name">'+a.hex.name+'</div><div class="hex-sub">'+a.hex.sub+'</div></div>'
+    +'<p class="hex-body">'+a.hex.desc+'</p>'
+    +'<p class="hex-body" style="margin-top:0.7rem;">얼굴의 삼정(三停) 비율과 이목구비 형태를 종합하여 가장 근접한 괘상을 도출하였습니다. 실제 주역 점괘는 전문 역술인과 상담하시기 바랍니다.</p>';
+
+  document.querySelector('#sec4 .sec-body').innerHTML =
+    '<p style="font-size:0.84rem;background:color-mix(in srgb,var(--bg-card) 85%,var(--accent) 15%);border-left:3px solid var(--accent);padding:0.8rem 1rem;border-radius:0 8px 8px 0;margin-bottom:0.8rem;">'+a.wealthTip+'</p>'
+    +'<ul class="tip-list">'
+    +'<li><span class="tip-num">1</span><div><strong>콧방울 마사지</strong> — 매일 아침 엄지와 검지로 콧방울 부위를 살살 원을 그리며 마사지하면 금성(金星) 부위가 활성화됩니다. 1회 30초, 하루 3회 권장.</div></li>'
+    +'<li><span class="tip-num">2</span><div><strong>황금색 액세서리 착용</strong> — 금 계열의 귀걸이나 목걸이를 착용하면 재물운이 상승합니다.</div></li>'
+    +'<li><span class="tip-num">3</span><div><strong>북동방향(간방·艮方) 정리</strong> — 집의 북동쪽을 깨끗하게 정리하고 황수정 또는 시트린 수정을 배치하면 재물 기운이 활성화됩니다.</div></li>'
+    +'<li><span class="tip-num">4</span><div><strong>이마 클렌징과 보습</strong> — 이마는 하늘의 복을 받는 곳으로, 항상 깨끗하고 맑게 유지하며 충분히 보습하세요.</div></li>'
+    +'<li><span class="tip-num">5</span><div><strong>황금 지갑 사용</strong> — 붉은색 또는 황금색 지갑으로 교체하고 묵은 영수증을 제거하여 항상 정리된 상태를 유지하세요.</div></li>'
+    +'<li><span class="tip-num">6</span><div><strong>갑진일(甲辰日) 재물 기도</strong> — 갑진일에 황금색 양초와 함께 재물 기원 의식을 행하면 재운 상승에 도움이 됩니다.</div></li></ul>';
+
+  document.querySelector('#sec5 .sec-body').innerHTML =
+    '<div class="style-grid">'
+    +'<div class="style-item"><div class="style-item-title">헤어스타일</div><div class="style-item-body">'+a.hairstyle+'</div></div>'
+    +'<div class="style-item"><div class="style-item-title">아이 메이크업</div><div class="style-item-body">'+a.eyeStyle+'</div></div>'
+    +'<div class="style-item"><div class="style-item-title">얼굴형 연출</div><div class="style-item-body">'+a.cheekStyle+'</div></div>'
+    +'<div class="style-item"><div class="style-item-title">립 메이크업</div><div class="style-item-body">'+a.lipStyle+'</div></div>'
+    +'<div class="style-item"><div class="style-item-title">골드 액세서리</div><div class="style-item-body">세련된 미니멀 스타일에 골드 액세서리로 포인트를 주면 귀인운이 상승하고 품격 있는 인상을 줄 수 있습니다.</div></div>'
+    +'<div class="style-item"><div class="style-item-title">콧대 하이라이터</div><div class="style-item-body">코 중앙에 하이라이터를 살짝 올려주면 금성 부위가 강조되어 재물운 상승에 도움이 된다고 알려져 있습니다.</div></div>'
+    +'</div>';
+}
+
+// ── Image loading ──────────────────────────────────────────────────
 function loadImage(file) {
   var r = new FileReader();
   r.onload = function(e) {
+    photoImg.onload = function() { analyzeBtn.disabled = false; };
     photoImg.src = e.target.result;
     preview.style.display = 'block';
     dropZone.style.display = 'none';
-    analyzeBtn.disabled = false;
   };
   r.readAsDataURL(file);
 }
 
-fileInput.addEventListener('change', function(e) {
-  if (e.target.files[0]) loadImage(e.target.files[0]);
-});
-
-dropZone.addEventListener('dragover', function(e) {
-  e.preventDefault(); dropZone.classList.add('drag-over');
-});
+fileInput.addEventListener('change', function(e) { if (e.target.files[0]) loadImage(e.target.files[0]); });
+dropZone.addEventListener('dragover', function(e) { e.preventDefault(); dropZone.classList.add('drag-over'); });
 dropZone.addEventListener('dragleave', function() { dropZone.classList.remove('drag-over'); });
 dropZone.addEventListener('drop', function(e) {
   e.preventDefault(); dropZone.classList.remove('drag-over');
   var f = e.dataTransfer.files[0];
   if (f && f.type.indexOf('image/') === 0) loadImage(f);
 });
-
 document.addEventListener('paste', function(e) {
   var items = e.clipboardData.items;
   for (var i = 0; i < items.length; i++) {
@@ -462,41 +615,56 @@ changeBtn.addEventListener('click', function() {
   fileInput.value = '';
 });
 
-analyzeBtn.addEventListener('click', function() {
+// ── Analyze button ─────────────────────────────────────────────────
+analyzeBtn.addEventListener('click', async function() {
   analyzeBtn.disabled = true;
   demoBtn.style.display = 'none';
   loading.style.display = 'block';
   results.style.display = 'none';
-  var si = 0;
-  var iv = setInterval(function() {
-    si++;
-    if (si < steps.length) stepEl.textContent = steps[si];
-  }, 560);
-  setTimeout(function() {
-    clearInterval(iv);
+  try {
+    await ensureModels();
+    stepEl.textContent = '얼굴 인식 중…';
+    var detection = await faceapi
+      .detectSingleFace(photoImg, new faceapi.TinyFaceDetectorOptions({ inputSize: 416 }))
+      .withFaceLandmarks(true)
+      .withAgeAndGender();
+    if (!detection) {
+      loading.style.display = 'none';
+      analyzeBtn.disabled = false;
+      demoBtn.style.display = '';
+      notice.textContent = '⚠️ 얼굴을 인식하지 못했습니다. 정면이 잘 보이는 밝은 사진을 사용해 주세요.';
+      results.style.display = 'block';
+      results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    stepEl.textContent = '이목구비 비율 계산 중…';
+    var m = getMeasurements(detection.landmarks);
+    stepEl.textContent = '관상 분석 중…';
+    var analysis = buildAnalysis(m, detection.age);
+    updateSections(analysis);
     loading.style.display = 'none';
-    demoBtn.style.display = '';
     analyzeBtn.disabled = false;
-    notice.textContent = '※ 업로드된 사진을 기반으로 분석하였습니다. 전통 관상학을 참고한 오락·참고용 콘텐츠입니다.';
-    showResults();
-  }, 2900);
+    demoBtn.style.display = '';
+    notice.textContent = '업로드된 사진의 얼굴 비율을 기반으로 분석하였습니다. 전통 관상학을 참고한 오락·참고용 콘텐츠입니다.';
+    if (adMid) adMid.style.display = 'block';
+    results.style.display = 'block';
+    results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch(err) {
+    loading.style.display = 'none';
+    analyzeBtn.disabled = false;
+    demoBtn.style.display = '';
+    alert('분석 중 오류가 발생했습니다. 다시 시도해 주세요.\n'+(err.message||err));
+  }
 });
 
 demoBtn.addEventListener('click', function() {
   notice.textContent = '샘플 분석 — 한국 연예인 인상을 기준으로 작성된 데모 콘텐츠입니다.';
-  showResults();
+  if (adMid) adMid.style.display = 'block';
+  results.style.display = 'block';
+  results.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
-function showResults() {
-  results.style.display = 'block';
-  if (adMid) adMid.style.display = 'block';
-  results.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-function toggle(id) {
-  document.getElementById(id).classList.toggle('open');
-}
-
+function toggle(id) { document.getElementById(id).classList.toggle('open'); }
 document.querySelectorAll('.modal-backdrop').forEach(function(el) {
   el.addEventListener('click', function(e) { if (e.target === el) el.classList.remove('show'); });
 });

@@ -11,6 +11,7 @@
 <meta name="robots" content="index, follow">
 <title>Face Reading Analysis — Fortune, MBTI, I Ching & Styling</title>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9883814622945775" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -421,28 +422,192 @@ var changeBtn  = document.getElementById('changeBtn');
 var stepEl     = document.getElementById('loadStep');
 var adMid      = document.getElementById('adMid');
 
-var steps = [
-  'Analyzing forehead · brows · eyes',
-  'Reading nose · cheekbones · ears',
-  'Examining lips · chin · philtrum',
-  'Mapping I Ching hexagram',
-  'Compiling your reading…'
+// ── face-api.js ──────────────────────────────────────────────────
+var MODEL_URL = 'https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@0.22.2/weights';
+var modelsLoaded = false;
+
+async function ensureModels() {
+  if (modelsLoaded) return;
+  stepEl.textContent = 'Loading AI models… (first time only, ~15 sec)';
+  await Promise.all([
+    faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+    faceapi.nets.faceLandmark68TinyNet.loadFromUri(MODEL_URL),
+    faceapi.nets.ageGenderNet.loadFromUri(MODEL_URL),
+  ]);
+  modelsLoaded = true;
+}
+
+function getMeasurements(landmarks) {
+  var p = landmarks.positions;
+  var faceW = Math.abs(p[16].x - p[0].x) || 1;
+  var browTop = Math.min(p[17].y,p[18].y,p[19].y,p[20].y,p[21].y,p[22].y,p[23].y,p[24].y,p[25].y,p[26].y);
+  var noseTop = p[27].y, noseBot = p[33].y, chinBot = p[8].y;
+  var faceH = Math.abs(chinBot - noseTop) || 1;
+  var lEyeW = Math.abs(p[39].x-p[36].x), rEyeW = Math.abs(p[45].x-p[42].x);
+  var eyeW  = (lEyeW+rEyeW)/2 || 1;
+  return {
+    foreheadR: Math.abs(browTop-noseTop)/faceH,
+    lowerR:    Math.abs(chinBot-noseBot)/faceH,
+    noseR:     Math.abs(p[35].x-p[31].x)/(Math.abs(p[33].y-p[27].y)||1),
+    eyeR:      eyeW/faceW,
+    eyeGapR:   Math.abs(p[42].x-p[39].x)/faceW,
+    browR:     ((Math.abs(p[21].x-p[17].x)+Math.abs(p[26].x-p[22].x))/2)/eyeW,
+    jawR:      Math.abs(p[16].x-p[0].x)/(Math.abs(p[14].x-p[2].x)||1),
+    lipR:      Math.abs(p[54].x-p[48].x)/faceW,
+    philtrum:  Math.abs(p[51].y-p[33].y),
+  };
+}
+
+var MBTI_NAMES = {
+  INTJ:'The Architect',INTP:'The Logician',ENTJ:'The Commander',ENTP:'The Debater',
+  INFJ:'The Advocate',INFP:'The Mediator',ENFJ:'The Protagonist',ENFP:'The Campaigner',
+  ISTJ:'The Logistician',ISFJ:'The Defender',ESTJ:'The Executive',ESFJ:'The Consul',
+  ISTP:'The Virtuoso',ISFP:'The Adventurer',ESTP:'The Entrepreneur',ESFP:'The Entertainer'
+};
+var MBTI_DESC = {
+  INTJ:'Independent, strategic, and driven by mastery',
+  INTP:'Analytical thinker who loves ideas and logic',
+  ENTJ:'Goal-focused natural leader with decisive energy',
+  ENTP:'Creative inventor who enjoys debate and innovation',
+  INFJ:'Quiet idealist with deep convictions and rare intuition',
+  INFP:'Passionate mediator seeking authenticity',
+  ENFJ:'Charismatic leader who helps others grow',
+  ENFP:'Enthusiastic free spirit full of creative energy',
+  ISTJ:'Responsible and meticulous realist',
+  ISFJ:'Caring and dedicated defender of others',
+  ESTJ:'Organized and practical manager',
+  ESFJ:'Sociable and warmhearted consul',
+  ISTP:'Logical and adaptable hands-on problem solver',
+  ISFP:'Gentle adventurer who seeks harmony',
+  ESTP:'Energetic entrepreneur who lives in the moment',
+  ESFP:'Spontaneous and vivacious entertainer'
+};
+var HEXAGRAMS = [
+  {name:'Hexagram 22 — Bì (Grace)',sub:'Adornment and Civilisation',desc:'Creativity and aesthetic sensitivity point toward achievement in the arts and culture. Invest in inner depth over surface appearances and your accomplishments will be lasting.'},
+  {name:'Hexagram 19 — Lín (Approach)',sub:'Growth and Prosperity',desc:'Strong growth energy surrounds you. Current efforts will bear rich fruit. This is the best time to lay foundations — progress accumulates steadily when you act with intention.'},
+  {name:'Hexagram 34 — Dà Zhuàng (Great Strength)',sub:'Vigour and Momentum',desc:'You radiate strong energy and drive. Guard against overconfidence — balance and restraint transform raw power into lasting achievement.'},
+  {name:'Hexagram 63 — Jì Jì (After Completion)',sub:'Balance and Fulfilment',desc:'Hard work is reaching completion. Maintaining equilibrium is the key to this phase — cherish what you have built and tend to it carefully.'},
+  {name:'Hexagram 31 — Xián (Influence)',sub:'Resonance and Connection',desc:'Meaningful connections are drawn to you. Rich emotional intelligence and genuine empathy make for rare and precious relationships.'},
+  {name:'Hexagram 35 — Jìn (Progress)',sub:'Advancement and Recognition',desc:'Like the sun rising steadily, you advance step by step. Consistent effort earns social recognition and an elevated position among peers.'},
+  {name:'Hexagram 44 — Gòu (Coming to Meet)',sub:'New Encounters and Change',desc:'Unexpected opportunities and new alliances arise. Stay open to change and do not shrink from bold new ventures when they appear.'},
+  {name:'Hexagram 59 — Huàn (Dispersion)',sub:'Opening and Communication',desc:'Obstacles dissolve; communication flows freely. Cooperation and generosity create far greater value than going it alone — release rigidity and share openly.'},
 ];
 
+function buildAnalysis(m, age) {
+  var fore=m.foreheadR, low=m.lowerR, nr=m.noseR, er=m.eyeR, eg=m.eyeGapR, br=m.browR, jr=m.jawR, lr=m.lipR;
+  var mbti = (eg>0.19?'E':'I')+(fore>0.22?'N':'S')+(lr>0.42?'F':'T')+(jr>0.88?'J':'P');
+  var hexIdx = Math.abs(Math.floor((fore+nr+eg+low)*10)) % HEXAGRAMS.length;
+  return {
+    earlyMain: fore>0.26?'Your broad, well-developed forehead signals generous parental support and a nurturing upbringing — a classic sign of early-life fortune.'
+      :fore>0.20?'A proportionate forehead suggests a stable, steady start in life. You build your foundation methodically and earn trust through consistency.'
+      :'A narrower forehead indicates you forge your own path from an early age. The challenge sharpens willpower and self-reliance that serves you for life.',
+    earlyRel: br>1.5?'Long, gracefully arched brows point to close bonds with siblings and a natural talent for earning the support of mentors and elders.'
+      :br>1.2?'Well-shaped brows suggest easy, harmonious relationships. You are naturally trusted and work well within groups.'
+      :'Shorter brows reflect an independent spirit. You prefer a small circle of deep connections over a wide social network.',
+    earlyJob: er>0.16?'Large, expressive eyes signal rich creativity and emotional depth, drawing you toward arts, media, and culture where your sensitivity becomes a gift.'
+      :er>0.12?'Balanced eyes suggest versatile ability that shows up well across many fields. Academic fortune means you can distinguish yourself during your school years.'
+      :'Focused, sharp eyes indicate analytical strength and specialist aptitude — technology, research, and professional fields suit you well.',
+    midMain: nr<0.70?'A defined nose with well-proportioned nostrils is the physiognomist\'s classic wealth marker. Financial stability accumulates naturally in your middle years.'
+      :nr<0.90?'A balanced nose suggests steady, effort-driven wealth accumulation. Conservative strategies and patient growth serve you better than speculation.'
+      :'Wider nostrils reflect a generous, expansive nature. What you give away in resources comes back as social capital and opportunity.',
+    midRel: eg>0.20?'A wider brow gap signals expansive thinking and charismatic influence. You are drawn toward leadership roles and naturally draw others to your vision.'
+      :eg>0.16?'A balanced brow gap gives you social flexibility — equally comfortable working independently and directing a team. Colleagues and superiors trust your judgement.'
+      :'A narrower brow gap means laser focus and relentless drive. You thrive as the acknowledged expert in your field.',
+    midJob: jr>0.92?'A well-defined jawline paired with balanced cheekbones indicates social power and the capacity to hold significant influence in an organization or business.'
+      :jr>0.84?'A softer facial contour projects warmth and approachability. Your collaborative instinct earns deep loyalty from colleagues and partners.'
+      :'A finer jawline speaks to sensitivity and refined aesthetic taste. Creative, artistic, and design-oriented fields are where you shine.',
+    lateMain: low>0.42?'A broad, strong chin is the physiognomist\'s sign of a secure and comfortable late life. Financial stability and family warmth surround you in your later years.'
+      :low>0.33?'A proportionate chin signals a stable and peaceful later chapter, supported by family bonds and the goodwill you have accumulated over time.'
+      :'A finer chin suggests a late life that remains active and free-spirited. Staying engaged with the world keeps energy and purpose alive.',
+    lateRel: m.philtrum>18?'A long, well-defined philtrum is associated with strong blessings from children and grandchildren — your later years are rich in family warmth.'
+      :m.philtrum>10?'A proportionate philtrum suggests harmonious family bonds and a steady, contented home life in your later years.'
+      :'A shorter philtrum signals strong self-reliance. Staying socially active and engaged with the wider community is key to a vibrant later life.',
+    lateJob: 'Mentoring, teaching, and passing wisdom to the next generation gives your later work deep meaning. Social standing tends to remain intact well into retirement.',
+    mbti: mbti,
+    mbtiName: MBTI_NAMES[mbti]||mbti,
+    mbtiDesc: MBTI_DESC[mbti]||'',
+    hex: HEXAGRAMS[hexIdx],
+    wealthTip: nr<0.75?'Your defined nose highlights a naturally strong "Gold Star" zone. Daily nostril massage can amplify this innate wealth energy further.'
+      :'The nostril area governs the "Venus Palace" in classical physiognomy. Daily morning massage of this zone is especially important for activating wealth flow.',
+    hairstyle: fore>0.26?'With a broader forehead, soft hairline volume or light-sweep bangs add balance and harmonize facial proportions.'
+      :fore>0.20?'Your proportionate forehead suits a wide range of styles. Natural, forehead-revealing looks are particularly flattering.'
+      :'Opening up the forehead with styles that lift and clear it creates a brighter, more expansive impression.',
+    eyeStyle: er>0.15?'Your naturally expressive eyes need little enhancement — focus on lengthening lashes rather than heavy liner for maximum impact.'
+      :er>0.12?'A measured eyeliner application brings quiet intensity and charisma to your gaze without overpowering your softer features.'
+      :'To create more eye presence, build depth with shadow and liner — a defined eye look transforms your overall impression dramatically.',
+    cheekStyle: jr>0.92?'A light contour shadow along the cheekbones softens a stronger jawline, creating a slimmer, more refined silhouette.'
+      :'Your naturally soft contours call for a central highlighter to brighten and lift, adding radiance with minimal effort.',
+    lipStyle: lr>0.42?'Fuller lips suit nude and warm coral tones best — these shades complement without overpowering your natural lip shape.'
+      :'A lip liner slightly outside your natural line, followed by a vivid color, adds volume and bold presence to thinner lips.',
+    ageNote: age?'Estimated age: ~'+Math.round(age):''
+  };
+}
+
+var HEX_LINES = '<div style="height:6px;width:80%;background:var(--accent);border-radius:3px;"></div>'
+  +'<div style="display:flex;width:80%;gap:20%;"><div style="height:6px;flex:1;background:var(--accent);border-radius:3px;"></div><div style="height:6px;flex:1;background:var(--accent);border-radius:3px;"></div></div>'
+  +'<div style="height:6px;width:80%;background:var(--accent);border-radius:3px;"></div>'
+  +'<div style="height:6px;width:80%;background:var(--accent);border-radius:3px;"></div>'
+  +'<div style="display:flex;width:80%;gap:20%;"><div style="height:6px;flex:1;background:var(--accent);border-radius:3px;"></div><div style="height:6px;flex:1;background:var(--accent);border-radius:3px;"></div></div>'
+  +'<div style="height:6px;width:80%;background:var(--accent);border-radius:3px;"></div>';
+
+function updateSections(a) {
+  document.querySelector('#sec1 .sec-body').innerHTML =
+    '<div class="stage stage-a"><p class="stage-label">Early Life (Age 1 – 30)</p><p class="stage-text">'+a.earlyMain+'</p>'
+    +'<div class="sub-row"><p class="sub-row-title">&#128101; Relationships</p><p class="sub-row-body">'+a.earlyRel+'</p></div>'
+    +'<div class="sub-row"><p class="sub-row-title">&#128188; Career</p><p class="sub-row-body">'+a.earlyJob+'</p></div></div>'
+    +'<div class="stage stage-b"><p class="stage-label">Mid Life (Age 31 – 55)</p><p class="stage-text">'+a.midMain+'</p>'
+    +'<div class="sub-row"><p class="sub-row-title">&#128101; Relationships</p><p class="sub-row-body">'+a.midRel+'</p></div>'
+    +'<div class="sub-row"><p class="sub-row-title">&#128188; Career</p><p class="sub-row-body">'+a.midJob+'</p></div></div>'
+    +'<div class="stage stage-c"><p class="stage-label">Late Life (Age 56+)</p><p class="stage-text">'+a.lateMain+'</p>'
+    +'<div class="sub-row"><p class="sub-row-title">&#128101; Relationships</p><p class="sub-row-body">'+a.lateRel+'</p></div>'
+    +'<div class="sub-row"><p class="sub-row-title">&#128188; Career</p><p class="sub-row-body">'+a.lateJob+'</p></div></div>';
+
+  document.querySelector('#sec2 .sec-body').innerHTML =
+    '<div class="mbti-box"><div class="mbti-code">'+a.mbti+'</div>'
+    +'<div><div class="mbti-name">'+a.mbtiName+'</div><div class="mbti-desc">'+a.mbtiDesc+'</div></div></div>'
+    +'<p style="font-size:0.84rem;line-height:1.95;color:var(--fg);margin-top:0.6rem;">MBTI prediction derived from facial landmark ratios.'+(a.ageNote?' <strong>'+a.ageNote+'</strong> ·':'')+' This is a reference result based on proportional analysis of your features.</p>'
+    +'<p style="font-size:0.74rem;color:var(--fg-light);margin-top:0.6rem;">※ Reference prediction based on external features. For an accurate MBTI result, please take an official assessment.</p>';
+
+  document.querySelector('#sec3 .sec-body').innerHTML =
+    '<div class="hex-box"><div style="display:flex;flex-direction:column-reverse;gap:7px;align-items:center;margin:0 auto 0.7rem;width:72px;">'+HEX_LINES+'</div>'
+    +'<div class="hex-name">'+a.hex.name+'</div><div class="hex-sub">'+a.hex.sub+'</div></div>'
+    +'<p class="hex-body">'+a.hex.desc+'</p>'
+    +'<p class="hex-body" style="margin-top:0.7rem;">This hexagram was derived by mapping the Three Zones (forehead, mid-face, lower face) and facial feature proportions onto the I Ching system. For a personal divination, consult a qualified I Ching practitioner.</p>';
+
+  document.querySelector('#sec4 .sec-body').innerHTML =
+    '<p style="font-size:0.84rem;background:color-mix(in srgb,var(--bg-card) 85%,var(--accent) 15%);border-left:3px solid var(--accent);padding:0.8rem 1rem;border-radius:0 8px 8px 0;margin-bottom:0.8rem;">'+a.wealthTip+'</p>'
+    +'<ul class="tip-list">'
+    +'<li><span class="tip-num">1</span><div><strong>Nostril massage</strong> — Each morning, gently massage the sides of your nostrils in small circles using your thumb and index finger. 30 seconds per session, three times daily.</div></li>'
+    +'<li><span class="tip-num">2</span><div><strong>Gold-tone accessories</strong> — Wearing gold or gold-toned jewelry is traditionally associated with an uplift in financial fortune.</div></li>'
+    +'<li><span class="tip-num">3</span><div><strong>Clear the northeast corner</strong> — Declutter the northeast corner of your home and place a citrine or yellow quartz crystal there to activate prosperous energy.</div></li>'
+    +'<li><span class="tip-num">4</span><div><strong>Keep your forehead clear and moisturized</strong> — The forehead is considered the "sky" that receives heaven\'s blessings. Keep it clean, bright, and well-moisturized at all times.</div></li>'
+    +'<li><span class="tip-num">5</span><div><strong>Use a gold or red wallet</strong> — Switching to a gold or red wallet is said to draw wealth energy. Remove old receipts and keep it tidy.</div></li>'
+    +'<li><span class="tip-num">6</span><div><strong>Intention-setting ritual</strong> — On an auspicious day, light a gold candle and set a clear intention for financial abundance.</div></li></ul>';
+
+  document.querySelector('#sec5 .sec-body').innerHTML =
+    '<div class="style-grid">'
+    +'<div class="style-item"><div class="style-item-title">Hairstyle</div><div class="style-item-body">'+a.hairstyle+'</div></div>'
+    +'<div class="style-item"><div class="style-item-title">Eye Definition</div><div class="style-item-body">'+a.eyeStyle+'</div></div>'
+    +'<div class="style-item"><div class="style-item-title">Face Contour</div><div class="style-item-body">'+a.cheekStyle+'</div></div>'
+    +'<div class="style-item"><div class="style-item-title">Lip Color</div><div class="style-item-body">'+a.lipStyle+'</div></div>'
+    +'<div class="style-item"><div class="style-item-title">Minimal Gold Accents</div><div class="style-item-body">Pairing a clean, minimal look with delicate gold jewelry strikes the ideal balance between approachability and elegance — and is said to attract helpful people into your life.</div></div>'
+    +'<div class="style-item"><div class="style-item-title">Nose-bridge Highlighter</div><div class="style-item-body">A subtle highlighter along the nose bridge emphasizes the "Gold Star" zone, traditionally linked to strengthened wealth fortune.</div></div>'
+    +'</div>';
+}
+
+// ── Image loading ──────────────────────────────────────────────────
 function loadImage(file) {
   var r = new FileReader();
   r.onload = function(e) {
+    photoImg.onload = function() { analyzeBtn.disabled = false; };
     photoImg.src = e.target.result;
     preview.style.display = 'block';
     dropZone.style.display = 'none';
-    analyzeBtn.disabled = false;
   };
   r.readAsDataURL(file);
 }
 
-fileInput.addEventListener('change', function(e) {
-  if (e.target.files[0]) loadImage(e.target.files[0]);
-});
+fileInput.addEventListener('change', function(e) { if (e.target.files[0]) loadImage(e.target.files[0]); });
 dropZone.addEventListener('dragover', function(e) { e.preventDefault(); dropZone.classList.add('drag-over'); });
 dropZone.addEventListener('dragleave', function() { dropZone.classList.remove('drag-over'); });
 dropZone.addEventListener('drop', function(e) {
@@ -465,36 +630,56 @@ changeBtn.addEventListener('click', function() {
   fileInput.value = '';
 });
 
-analyzeBtn.addEventListener('click', function() {
+// ── Analyze button ─────────────────────────────────────────────────
+analyzeBtn.addEventListener('click', async function() {
   analyzeBtn.disabled = true;
   demoBtn.style.display = 'none';
   loading.style.display = 'block';
   results.style.display = 'none';
-  var si = 0;
-  var iv = setInterval(function() { si++; if (si < steps.length) stepEl.textContent = steps[si]; }, 560);
-  setTimeout(function() {
-    clearInterval(iv);
+  try {
+    await ensureModels();
+    stepEl.textContent = 'Detecting face…';
+    var detection = await faceapi
+      .detectSingleFace(photoImg, new faceapi.TinyFaceDetectorOptions({ inputSize: 416 }))
+      .withFaceLandmarks(true)
+      .withAgeAndGender();
+    if (!detection) {
+      loading.style.display = 'none';
+      analyzeBtn.disabled = false;
+      demoBtn.style.display = '';
+      notice.textContent = '⚠️ No face detected. Please use a well-lit, front-facing photo.';
+      results.style.display = 'block';
+      results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    stepEl.textContent = 'Measuring facial proportions…';
+    var m = getMeasurements(detection.landmarks);
+    stepEl.textContent = 'Compiling your reading…';
+    var analysis = buildAnalysis(m, detection.age);
+    updateSections(analysis);
     loading.style.display = 'none';
-    demoBtn.style.display = '';
     analyzeBtn.disabled = false;
-    notice.textContent = '※ Analysis based on the uploaded photo. For entertainment and reference purposes only.';
-    showResults();
-  }, 2900);
+    demoBtn.style.display = '';
+    notice.textContent = 'Reading based on the facial proportions detected in your photo. For entertainment and reference purposes only.';
+    if (adMid) adMid.style.display = 'block';
+    results.style.display = 'block';
+    results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch(err) {
+    loading.style.display = 'none';
+    analyzeBtn.disabled = false;
+    demoBtn.style.display = '';
+    alert('An error occurred during analysis. Please try again.\n'+(err.message||err));
+  }
 });
 
 demoBtn.addEventListener('click', function() {
   notice.textContent = 'Sample reading — demo content based on a typical East Asian facial type.';
-  showResults();
+  if (adMid) adMid.style.display = 'block';
+  results.style.display = 'block';
+  results.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
-function showResults() {
-  results.style.display = 'block';
-  if (adMid) adMid.style.display = 'block';
-  results.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
 function toggle(id) { document.getElementById(id).classList.toggle('open'); }
-
 document.querySelectorAll('.modal-backdrop').forEach(function(el) {
   el.addEventListener('click', function(e) { if (e.target === el) el.classList.remove('show'); });
 });
