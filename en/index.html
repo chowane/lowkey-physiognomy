@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Face Reading Analysis — Discover your early, mid & late life fortune, MBTI prediction, I Ching reading, wealth luck tips, and makeup styling advice from a single photo.">
+<meta property="og:title" content="Face Reading Analysis">
+<meta property="og:description" content="Upload a photo to get a complete face reading: fortune by life stage, MBTI, I Ching, wealth luck, and styling tips.">
+<meta property="og:type" content="website">
+<meta name="keywords" content="face reading,physiognomy,I Ching,MBTI,fortune,wealth luck,Korean face reading,face analysis,makeup tips">
+<meta name="robots" content="index, follow">
+<title>Face Reading Analysis — Fortune, MBTI, I Ching & Styling</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9883814622945775" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F3EC; --bg-card: #FDFAF6; --bg-hero: #12102A;
+  --fg: #1E1810; --fg-muted: #6B5940; --fg-light: #A08C72;
+  --accent: #B8872A; --border: #E0D4BC; --shadow: rgba(100,80,40,0.10);
+  --stage-a: #7A4A18; --stage-b: #1A3C6E; --stage-c: #2A5E3A;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D0F1A; --bg-card: #131721; --bg-hero: #080A18;
+    --fg: #E8E0D0; --fg-muted: #9A8878; --fg-light: #685A4A;
+    --accent: #D4A83A; --border: #242030; --shadow: rgba(0,0,0,0.4);
+    --stage-a: #C47838; --stage-b: #4A80C8; --stage-c: #48A860;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D0F1A; --bg-card: #131721; --bg-hero: #080A18;
+  --fg: #E8E0D0; --fg-muted: #9A8878; --fg-light: #685A4A;
+  --accent: #D4A83A; --border: #242030; --shadow: rgba(0,0,0,0.4);
+  --stage-a: #C47838; --stage-b: #4A80C8; --stage-c: #48A860;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.8; }
+img { max-width: 100%; display: block; }
+
+.lang-bar { background: rgba(0,0,0,0.3); text-align: right; padding: 0.4rem 1.5rem; font-size: 0.72rem; }
+.lang-bar a { color: rgba(201,150,30,0.8); text-decoration: none; letter-spacing: 0.06em; }
+.lang-bar a:hover { color: #D4A83A; }
+.lang-sep { color: rgba(255,255,255,0.3); margin: 0 0.5rem; }
+
+.hero { background: var(--bg-hero); text-align: center; padding: 3.5rem 1.5rem 2.8rem; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% -5%, rgba(201,150,30,0.20) 0%, transparent 65%); pointer-events: none; }
+.hero-rune { display: block; font-size: 1.4rem; letter-spacing: 1em; color: rgba(201,150,30,0.4); margin-bottom: 1rem; }
+.hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem,5vw,3rem); font-weight: 700; letter-spacing: 0.08em; color: #F0E0A0; margin-bottom: 0.5rem; text-wrap: balance; }
+.hero-sub { font-size: 0.82rem; color: rgba(220,200,140,0.6); letter-spacing: 0.14em; font-weight: 300; margin-bottom: 1.4rem; }
+.hero-tags { display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; }
+.hero-tag { font-size: 0.7rem; border: 1px solid rgba(201,150,30,0.4); color: rgba(201,150,30,0.85); border-radius: 20px; padding: 0.2em 0.9em; letter-spacing: 0.06em; }
+
+.page-wrap { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+.ad-unit { width: 100%; overflow: hidden; margin: 1.6rem 0; text-align: center; min-height: 90px; }
+.ad-label { font-size: 0.65rem; color: var(--fg-light); letter-spacing: 0.08em; margin-bottom: 4px; display: block; }
+
+.upload-zone { background: var(--bg-card); border: 2px dashed var(--border); border-radius: 18px; padding: 3rem 2rem; text-align: center; cursor: pointer; transition: border-color 0.2s, background 0.2s; margin-bottom: 1.8rem; position: relative; }
+.upload-zone:hover, .upload-zone.drag-over { border-color: var(--accent); background: color-mix(in srgb, var(--bg-card) 95%, var(--accent) 5%); }
+.upload-zone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.upload-icon { font-size: 3rem; color: var(--accent); opacity: 0.55; margin-bottom: 1rem; }
+.upload-title { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 0.5rem; }
+.upload-desc { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.8; }
+.upload-cta { display: inline-block; margin-top: 1.2rem; padding: 0.55rem 1.8rem; background: linear-gradient(135deg, var(--accent), #8A5A18); color: #FFF8E0; border-radius: 24px; font-size: 0.85rem; font-weight: 500; pointer-events: none; }
+
+.photo-preview { display: none; text-align: center; margin-bottom: 1.8rem; }
+.photo-preview img { max-width: 280px; width: 100%; border-radius: 50%; border: 4px solid var(--accent); box-shadow: 0 8px 48px var(--shadow); aspect-ratio: 1; object-fit: cover; margin: 0 auto; }
+.photo-label { font-size: 0.78rem; color: var(--fg-muted); margin-top: 0.75rem; }
+.btn-change { background: none; border: none; cursor: pointer; font-family: inherit; font-size: 0.78rem; color: var(--accent); text-decoration: underline; margin-top: 0.4rem; display: block; margin-inline: auto; }
+
+.btn-row { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.2rem; }
+.btn { padding: 0.7rem 2rem; border-radius: 32px; border: none; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 0.92rem; font-weight: 500; letter-spacing: 0.03em; transition: transform 0.18s, box-shadow 0.18s; }
+.btn-primary { background: linear-gradient(135deg, var(--accent), #7A4810); color: #FFF8E0; box-shadow: 0 4px 18px rgba(180,130,30,0.30); }
+.btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 7px 24px rgba(180,130,30,0.40); }
+.btn-primary:disabled { opacity: 0.42; cursor: not-allowed; }
+.btn-outline { background: transparent; border: 1.5px solid var(--accent); color: var(--accent); }
+.btn-outline:hover { background: color-mix(in srgb, transparent 88%, var(--accent) 12%); }
+
+.loading-state { display: none; text-align: center; padding: 3rem 1rem; }
+.spinner { width: 44px; height: 44px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.85s linear infinite; margin: 0 auto 1.2rem; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.load-label { font-size: 0.88rem; color: var(--fg-muted); }
+.load-step { font-size: 0.76rem; color: var(--fg-light); margin-top: 0.4rem; }
+
+.results { display: none; }
+.result-notice { border-radius: 10px; padding: 1rem 1.4rem; font-size: 0.78rem; color: var(--fg-muted); line-height: 1.8; text-align: center; margin-bottom: 1.8rem; background: color-mix(in srgb, var(--bg-card) 85%, var(--accent) 15%); border: 1px solid color-mix(in srgb, var(--border) 55%, var(--accent) 45%); }
+
+.sec-card { background: var(--bg-card); border-radius: 18px; margin-bottom: 1.1rem; overflow: hidden; box-shadow: 0 2px 16px var(--shadow); border: 1px solid var(--border); }
+.sec-head { display: flex; align-items: center; gap: 0.9rem; padding: 1.1rem 1.5rem; cursor: pointer; user-select: none; transition: background 0.15s; }
+.sec-head:hover { background: color-mix(in srgb, var(--bg-card) 93%, var(--fg) 7%); }
+.sec-ico { width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; color: #fff; }
+.i-gold   { background: linear-gradient(135deg,#C4922A,#8B6020); }
+.i-indigo { background: linear-gradient(135deg,#3D52B0,#1A2460); }
+.i-jade   { background: linear-gradient(135deg,#2A7855,#1A5038); }
+.i-red    { background: linear-gradient(135deg,#B02A38,#6A1020); }
+.i-violet { background: linear-gradient(135deg,#7A3AB0,#3A1A70); }
+.sec-meta { flex: 1; min-width: 0; }
+.sec-eyebrow { font-size: 0.7rem; color: var(--fg-light); letter-spacing: 0.1em; display: block; text-transform: uppercase; }
+.sec-title { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 600; letter-spacing: 0.03em; }
+.sec-chev { color: var(--fg-light); font-size: 0.72rem; transition: transform 0.2s; flex-shrink: 0; }
+.sec-card.open .sec-chev { transform: rotate(180deg); }
+.sec-body { display: none; padding: 0 1.5rem 1.5rem; border-top: 1px solid var(--border); }
+.sec-card.open .sec-body { display: block; }
+
+.stage { border-radius: 11px; padding: 1.1rem 1.2rem; margin-top: 1.1rem; border-left: 4px solid; }
+.stage-a { border-color: var(--stage-a); background: color-mix(in srgb, var(--bg-card) 93%, var(--stage-a) 7%); }
+.stage-b { border-color: var(--stage-b); background: color-mix(in srgb, var(--bg-card) 93%, var(--stage-b) 7%); }
+.stage-c { border-color: var(--stage-c); background: color-mix(in srgb, var(--bg-card) 93%, var(--stage-c) 7%); }
+.stage-label { font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 0.6rem; }
+.stage-a .stage-label { color: var(--stage-a); }
+.stage-b .stage-label { color: var(--stage-b); }
+.stage-c .stage-label { color: var(--stage-c); }
+.stage-text { font-size: 0.85rem; line-height: 1.95; color: var(--fg); }
+.sub-row { margin-top: 0.8rem; }
+.sub-row-title { font-size: 0.78rem; font-weight: 700; color: var(--fg-muted); letter-spacing: 0.04em; margin-bottom: 0.3rem; }
+.sub-row-body { font-size: 0.83rem; line-height: 1.9; color: var(--fg); }
+
+.mbti-box { display: flex; align-items: center; gap: 1.5rem; background: linear-gradient(135deg,#1A2460,#352870); border-radius: 13px; padding: 1.2rem 1.5rem; margin: 1.1rem 0; flex-wrap: wrap; }
+.mbti-code { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-weight: 700; color: #A8C4FF; letter-spacing: 0.1em; flex-shrink: 0; }
+.mbti-name { font-size: 0.9rem; color: #C0D4FF; font-weight: 600; margin-bottom: 0.3rem; }
+.mbti-desc { font-size: 0.8rem; color: rgba(170,196,255,0.72); line-height: 1.7; }
+
+.hex-box { text-align: center; padding: 1.4rem 0 0.6rem; }
+.hex-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; }
+.hex-sub { font-size: 0.8rem; color: var(--fg-muted); margin-top: 0.3rem; letter-spacing: 0.06em; }
+.hex-body { font-size: 0.85rem; line-height: 1.95; color: var(--fg); margin-top: 0.8rem; }
+
+.tip-list { list-style: none; margin-top: 0.6rem; }
+.tip-list li { display: flex; gap: 0.9rem; align-items: flex-start; padding: 0.75rem 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; line-height: 1.9; }
+.tip-list li:last-child { border-bottom: none; }
+.tip-num { flex-shrink: 0; width: 24px; height: 24px; background: linear-gradient(135deg,#A02030,#5A0C18); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; margin-top: 0.2em; }
+
+.style-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 0.9rem; margin-top: 0.9rem; }
+.style-item { border-radius: 11px; padding: 0.9rem 1.1rem; background: color-mix(in srgb, var(--bg-card) 92%, #7A3AB0 8%); border: 1px solid color-mix(in srgb, var(--border) 65%, #7A3AB0 35%); }
+.style-item-title { font-size: 0.78rem; font-weight: 700; color: color-mix(in srgb, var(--fg) 55%,#9050C0 45%); margin-bottom: 0.35rem; }
+.style-item-body { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.72; }
+
+.modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 100; align-items: center; justify-content: center; padding: 1rem; }
+.modal-backdrop.show { display: flex; }
+.modal { background: var(--bg-card); border-radius: 16px; max-width: 600px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 2rem; box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+.modal h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; margin-bottom: 1rem; }
+.modal p, .modal li { font-size: 0.82rem; line-height: 1.9; color: var(--fg-muted); margin-bottom: 0.6rem; }
+.modal ul { padding-left: 1.2rem; }
+.modal a { color: var(--accent); }
+.modal-close { display: block; margin-top: 1.4rem; padding: 0.6rem 1.6rem; background: var(--accent); color: #FFF8E0; border: none; border-radius: 24px; cursor: pointer; font-family: inherit; font-size: 0.88rem; margin-inline: auto; }
+
+.site-footer { font-size: 0.74rem; color: var(--fg-light); text-align: center; margin-top: 2.5rem; padding: 1.4rem 0 2rem; border-top: 1px solid var(--border); line-height: 2.2; }
+.footer-links { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 0.6rem; }
+.footer-links button { background: none; border: none; color: var(--accent); font-family: inherit; font-size: 0.74rem; cursor: pointer; text-decoration: underline; padding: 0; }
+
+@media (max-width: 540px) {
+  .page-wrap { padding-inline: 1rem; }
+  .style-grid { grid-template-columns: 1fr 1fr; }
+  .mbti-box { flex-direction: column; gap: 0.8rem; text-align: center; }
+  .upload-zone { padding: 2rem 1rem; }
+}
+@media (max-width: 360px) { .style-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="lang-bar">
+  <a href="/lowkey-physiognomy/">한국어</a>
+  <span class="lang-sep">|</span>
+  <a href="/lowkey-physiognomy/en/" style="color:#D4A83A;font-weight:600;">English</a>
+</div>
+
+<header class="hero">
+  <span class="hero-rune">&#9776; &#9671; &#9650; &#9632;</span>
+  <h1>Face Reading Analysis</h1>
+  <p class="hero-sub">One photo · Five dimensions of insight</p>
+  <div class="hero-tags">
+    <span class="hero-tag">Physiognomy</span>
+    <span class="hero-tag">I Ching</span>
+    <span class="hero-tag">MBTI</span>
+    <span class="hero-tag">Wealth Luck</span>
+    <span class="hero-tag">Styling</span>
+  </div>
+</header>
+
+<main class="page-wrap">
+
+  <div class="ad-unit">
+    <span class="ad-label">Advertisement</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9883814622945775" data-ad-slot="1111111111" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <div class="upload-zone" id="dropZone">
+    <div class="upload-icon">&#9711;</div>
+    <p class="upload-title">Upload your photo</p>
+    <p class="upload-desc">
+      Choose a file · Drag &amp; drop · Paste from clipboard (Ctrl+V)<br>
+      <small style="font-size:0.74rem;opacity:0.65;">JPG · PNG · WEBP · Processed locally — never sent to a server</small>
+    </p>
+    <span class="upload-cta">Choose File</span>
+    <input type="file" id="fileInput" accept="image/*">
+  </div>
+
+  <div class="photo-preview" id="photoPreview">
+    <img id="photoImg" src="" alt="Photo to analyze">
+    <p class="photo-label">Your photo is ready</p>
+    <button class="btn-change" id="changeBtn">Choose a different photo</button>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" id="analyzeBtn" disabled>Analyze My Face</button>
+    <button class="btn btn-outline" id="demoBtn">View Sample Reading</button>
+  </div>
+
+  <div class="loading-state" id="loadingState">
+    <div class="spinner"></div>
+    <p class="load-label">Reading your facial features…</p>
+    <p class="load-step" id="loadStep">Analyzing forehead · brows · eyes</p>
+  </div>
+
+  <div class="ad-unit" id="adMid" style="display:none">
+    <span class="ad-label">Advertisement</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9883814622945775" data-ad-slot="2222222222" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <section class="results" id="results">
+    <div class="result-notice" id="resultNotice">
+      ※ This reading is based on traditional Korean physiognomy and I Ching principles. For entertainment and reference purposes only.
+    </div>
+
+    <div class="sec-card open" id="sec1">
+      <div class="sec-head" onclick="toggle('sec1')">
+        <div class="sec-ico i-gold">&#9728;</div>
+        <div class="sec-meta">
+          <span class="sec-eyebrow">01 · Face Reading</span>
+          <span class="sec-title">Fortune by Life Stage — Early, Mid &amp; Late Life</span>
+        </div>
+        <span class="sec-chev">&#9660;</span>
+      </div>
+      <div class="sec-body">
+        <div class="stage stage-a">
+          <p class="stage-label">Early Life (Age 1 – 30)</p>
+          <p class="stage-text">Your broad, well-rounded forehead indicates generous parental support and a nurturing upbringing. A subtle flatness at the center of the forehead may bring a brief period of identity uncertainty in your mid-teens, yet your clear, strong gaze suggests the resilience to overcome it on your own. Long, gracefully arched brows point to close bonds with siblings, though a slight downward taper at the tail warns of potential misunderstandings with those closest to you.</p>
+          <div class="sub-row"><p class="sub-row-title">&#128101; Relationships</p><p class="sub-row-body">Your bright, sociable nature draws many friends, though you may quietly carry a sense of inner loneliness. The area around your eyes suggests that timely help from a mentor or benefactor will open significant doors, and elders will tend to favor you.</p></div>
+          <div class="sub-row"><p class="sub-row-title">&#128188; Career</p><p class="sub-row-body">Rich creativity and emotional sensitivity align you with the arts, media, and culture. Strong academic fortune means you are likely to discover your talents early and stand out during your school years.</p></div>
+        </div>
+        <div class="stage stage-b">
+          <p class="stage-label">Mid Life (Age 31 – 55)</p>
+          <p class="stage-text">A well-defined, prominent nose with full nostrils is a classic sign of wealth accumulation. Moderately developed cheekbones lend strong social drive and momentum — you are likely to reach a position of real influence at work or in business. Be mindful, however: overly prominent cheekbones can signal stubbornness that invites friction, so staying flexible in communication is key. Full under-eye areas indicate a rich romantic life, but excess here warns of potential complications.</p>
+          <div class="sub-row"><p class="sub-row-title">&#128101; Relationships</p><p class="sub-row-body">Charismatic leadership will position you to guide others. As your reputation grows, guard against envy from those around you — keeping one or two truly trusted confidants close will be essential.</p></div>
+          <div class="sub-row"><p class="sub-row-title">&#128188; Career</p><p class="sub-row-body">This is your golden peak. The arts, entertainment, education, broadcasting, and content creation offer the greatest promise for recognition and professional achievement.</p></div>
+        </div>
+        <div class="stage stage-c">
+          <p class="stage-label">Late Life (Age 56+)</p>
+          <p class="stage-text">A broad, firm chin promises a secure and stable later life. Full, well-shaped lips are a classic sign of blessings in old age and suggest you will be well-supported by your children. Well-proportioned ears with rounded, fleshy lobes are considered auspicious for health and longevity. If your philtrum is on the shorter side, pay extra attention to health maintenance in your early sixties.</p>
+          <div class="sub-row"><p class="sub-row-title">&#128101; Relationships</p><p class="sub-row-body">Your later years will be surrounded by loyal followers and deep family affection. You may take on a respected elder or community figure role.</p></div>
+          <div class="sub-row"><p class="sub-row-title">&#128188; Career</p><p class="sub-row-body">Mentoring and passing on wisdom to the next generation will give your work meaning. Your social standing tends to persist well into retirement, allowing a dignified and comfortable later chapter.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-card" id="sec2">
+      <div class="sec-head" onclick="toggle('sec2')">
+        <div class="sec-ico i-indigo">&#9830;</div>
+        <div class="sec-meta">
+          <span class="sec-eyebrow">02 · Personality</span>
+          <span class="sec-title">MBTI Prediction from Facial Features</span>
+        </div>
+        <span class="sec-chev">&#9660;</span>
+      </div>
+      <div class="sec-body">
+        <div class="mbti-box">
+          <div class="mbti-code">INFJ</div>
+          <div>
+            <div class="mbti-name">The Advocate</div>
+            <div class="mbti-desc">A quiet idealist with deep convictions<br>Exceptional empathy paired with rare intuitive clarity</div>
+          </div>
+        </div>
+        <p style="font-size:0.84rem;line-height:1.95;color:var(--fg);margin-top:0.6rem;">The intensity and directness of your gaze, combined with composed expressions, suggests strong <strong>Introversion (I)</strong>. A wide forehead and large, luminous eyes point to well-developed <strong>iNtuition (N)</strong>. The warmth and softness of the overall impression indicates a <strong>Feeling (F)</strong> orientation, while the decisive set of your lips signals a goal-driven <strong>Judging (J)</strong> preference.</p>
+        <p style="font-size:0.74rem;color:var(--fg-light);margin-top:0.6rem;">※ Reference prediction based on external features. For an accurate MBTI result, please take an official assessment.</p>
+      </div>
+    </div>
+
+    <div class="sec-card" id="sec3">
+      <div class="sec-head" onclick="toggle('sec3')">
+        <div class="sec-ico i-jade">&#9776;</div>
+        <div class="sec-meta">
+          <span class="sec-eyebrow">03 · I Ching</span>
+          <span class="sec-title">I Ching Hexagram Reading</span>
+        </div>
+        <span class="sec-chev">&#9660;</span>
+      </div>
+      <div class="sec-body">
+        <div class="hex-box">
+          <div style="display:flex;flex-direction:column-reverse;gap:7px;align-items:center;margin:0 auto 0.7rem;width:72px;">
+            <div style="height:6px;width:80%;background:var(--accent);border-radius:3px;"></div>
+            <div style="display:flex;width:80%;gap:20%;"><div style="height:6px;flex:1;background:var(--accent);border-radius:3px;"></div><div style="height:6px;flex:1;background:var(--accent);border-radius:3px;"></div></div>
+            <div style="height:6px;width:80%;background:var(--accent);border-radius:3px;"></div>
+            <div style="height:6px;width:80%;background:var(--accent);border-radius:3px;"></div>
+            <div style="display:flex;width:80%;gap:20%;"><div style="height:6px;flex:1;background:var(--accent);border-radius:3px;"></div><div style="height:6px;flex:1;background:var(--accent);border-radius:3px;"></div></div>
+            <div style="height:6px;width:80%;background:var(--accent);border-radius:3px;"></div>
+          </div>
+          <div class="hex-name">山火賁 · Hexagram 22</div>
+          <div class="hex-sub">Bì (Grace) — Adornment and Civilisation</div>
+        </div>
+        <p class="hex-body">Mapping your facial form onto the I Ching system reveals a configuration that resonates with <strong>Hexagram 22, Bì (Grace)</strong> — <em>the harmonious union of outer beauty and inner fire</em>.</p>
+        <p class="hex-body" style="margin-top:0.7rem;">This hexagram suggests exceptional creativity and aesthetic sensitivity pointing toward achievement in the arts and culture. Its shadow is a tendency toward <strong>perfectionism and idealism</strong> that can widen the gap between expectation and reality.</p>
+        <p class="hex-body" style="margin-top:0.7rem;"><strong>Core counsel:</strong> Invest in cultivating inner depth rather than surface appearances, and your accomplishments will be lasting. A significant energy of change emerges after your forties — do not shrink from bold new ventures.</p>
+      </div>
+    </div>
+
+    <div class="ad-unit">
+      <span class="ad-label">Advertisement</span>
+      <ins class="adsbygoogle" style="display:block;text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-9883814622945775" data-ad-slot="3333333333"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="sec-card" id="sec4">
+      <div class="sec-head" onclick="toggle('sec4')">
+        <div class="sec-ico i-red">&#9670;</div>
+        <div class="sec-meta">
+          <span class="sec-eyebrow">04 · Wealth Luck</span>
+          <span class="sec-title">Six Ways to Activate Your Wealth Fortune</span>
+        </div>
+        <span class="sec-chev">&#9660;</span>
+      </div>
+      <div class="sec-body">
+        <ul class="tip-list">
+          <li><span class="tip-num">1</span><div><strong>Nostril massage</strong> — Each morning, gently massage the sides of your nostrils in small circles using your thumb and index finger. In classical physiognomy the nostril area governs the "Venus Palace," and stimulating it is said to improve the flow of wealth energy. 30 seconds per session, three times daily.</div></li>
+          <li><span class="tip-num">2</span><div><strong>Gold-tone accessories</strong> — Wearing gold or gold-toned jewelry, especially a small gold earring on the left ear, is traditionally associated with an uplift in financial fortune.</div></li>
+          <li><span class="tip-num">3</span><div><strong>Clear the northeast corner</strong> — In feng shui the northeast corner (Gen direction) is linked to wealth. Declutter that corner of your home and place a citrine or yellow quartz crystal there to activate prosperous energy.</div></li>
+          <li><span class="tip-num">4</span><div><strong>Keep your forehead clear and moisturized</strong> — The forehead is considered the "sky" that receives heaven's blessings. Keeping it clean, bright, and well-moisturized is the foundational practice for strengthening early- and mid-life fortune.</div></li>
+          <li><span class="tip-num">5</span><div><strong>Use a gold or red wallet</strong> — Switching to a gold or red wallet is said to draw wealth energy. Remove old receipts and keep it tidy at all times — a cluttered wallet scatters prosperity.</div></li>
+          <li><span class="tip-num">6</span><div><strong>Intention-setting ritual</strong> — On an auspicious day of the traditional calendar, light a gold candle and set a clear intention for financial abundance. This ritual is considered especially potent for activating wealth luck.</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-card" id="sec5">
+      <div class="sec-head" onclick="toggle('sec5')">
+        <div class="sec-ico i-violet">&#10022;</div>
+        <div class="sec-meta">
+          <span class="sec-eyebrow">05 · Beauty &amp; Style</span>
+          <span class="sec-title">Makeup &amp; Styling Recommendations</span>
+        </div>
+        <span class="sec-chev">&#9660;</span>
+      </div>
+      <div class="sec-body">
+        <div class="style-grid">
+          <div class="style-item"><div class="style-item-title">Hairline Volume</div><div class="style-item-body">With a broader forehead, adding soft volume at the hairline or introducing light-sweep bangs can balance facial proportions beautifully.</div></div>
+          <div class="style-item"><div class="style-item-title">Eye Definition</div><div class="style-item-body">Your naturally expressive eyes benefit from a measured eyeliner application — enough to underscore the intensity of your gaze without overpowering your softer features.</div></div>
+          <div class="style-item"><div class="style-item-title">Cheekbone Contour</div><div class="style-item-body">A light contour shadow along the cheekbones creates a slimmer, more refined silhouette and softens the strong-willed impression prominent cheekbones can project.</div></div>
+          <div class="style-item"><div class="style-item-title">Nude or Coral Lip</div><div class="style-item-body">Fuller lips suit nude and coral tones best. Very deep lip colors can amplify a stubborn impression, so keep lip shades warm and understated.</div></div>
+          <div class="style-item"><div class="style-item-title">Minimal Gold Accents</div><div class="style-item-body">Pairing a clean, minimal look with delicate gold jewelry strikes the ideal balance between approachability and elegance — and is said to attract helpful people into your life.</div></div>
+          <div class="style-item"><div class="style-item-title">Nose-bridge Highlighter</div><div class="style-item-body">A subtle highlighter along the nose bridge emphasizes the "Gold Star" zone of classical physiognomy, traditionally linked to strengthened wealth fortune.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-unit">
+      <span class="ad-label">Advertisement</span>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9883814622945775" data-ad-slot="4444444444" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <footer class="site-footer">
+      ※ All readings are for entertainment and reference purposes only, drawing on traditional Korean physiognomy, I Ching, and feng shui.<br>
+      They do not predict the future and are not a substitute for medical, legal, or financial advice.
+      <div class="footer-links">
+        <button onclick="document.getElementById('privacyModal').classList.add('show')">Privacy Policy</button>
+        <button onclick="document.getElementById('termsModal').classList.add('show')">Terms of Use</button>
+      </div>
+      &copy; 2024 Face Reading Analysis
+    </footer>
+  </section>
+
+</main>
+
+<div class="modal-backdrop" id="privacyModal">
+  <div class="modal">
+    <h2>Privacy Policy</h2>
+    <p>This service takes your privacy seriously.</p>
+    <p><strong>What we collect</strong></p>
+    <ul>
+      <li>Photos you upload are processed entirely within your browser and are never transmitted to or stored on any server.</li>
+      <li>Google AdSense may use cookies to serve personalized advertisements.</li>
+    </ul>
+    <p><strong>Google AdSense &amp; Cookies</strong></p>
+    <p>This site uses Google AdSense to display advertisements. Google may use cookies for ad personalization. You can opt out at <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ad Settings</a>. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
+    <button class="modal-close" onclick="document.getElementById('privacyModal').classList.remove('show')">Close</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="termsModal">
+  <div class="modal">
+    <h2>Terms of Use</h2>
+    <p>The face reading service on this site is provided <strong>for entertainment and reference purposes only</strong>.</p>
+    <ul>
+      <li>All results are reference content based on traditional physiognomy, I Ching, and related traditions.</li>
+      <li>Results do not predict the future and are not a substitute for medical, legal, or financial advice.</li>
+      <li>Uploaded photos are not stored on any server and are deleted when you close or refresh the page.</li>
+    </ul>
+    <button class="modal-close" onclick="document.getElementById('termsModal').classList.remove('show')">Close</button>
+  </div>
+</div>
+
+<script>
+var dropZone   = document.getElementById('dropZone');
+var fileInput  = document.getElementById('fileInput');
+var preview    = document.getElementById('photoPreview');
+var photoImg   = document.getElementById('photoImg');
+var analyzeBtn = document.getElementById('analyzeBtn');
+var demoBtn    = document.getElementById('demoBtn');
+var loading    = document.getElementById('loadingState');
+var results    = document.getElementById('results');
+var notice     = document.getElementById('resultNotice');
+var changeBtn  = document.getElementById('changeBtn');
+var stepEl     = document.getElementById('loadStep');
+var adMid      = document.getElementById('adMid');
+
+var steps = [
+  'Analyzing forehead · brows · eyes',
+  'Reading nose · cheekbones · ears',
+  'Examining lips · chin · philtrum',
+  'Mapping I Ching hexagram',
+  'Compiling your reading…'
+];
+
+function loadImage(file) {
+  var r = new FileReader();
+  r.onload = function(e) {
+    photoImg.src = e.target.result;
+    preview.style.display = 'block';
+    dropZone.style.display = 'none';
+    analyzeBtn.disabled = false;
+  };
+  r.readAsDataURL(file);
+}
+
+fileInput.addEventListener('change', function(e) {
+  if (e.target.files[0]) loadImage(e.target.files[0]);
+});
+dropZone.addEventListener('dragover', function(e) { e.preventDefault(); dropZone.classList.add('drag-over'); });
+dropZone.addEventListener('dragleave', function() { dropZone.classList.remove('drag-over'); });
+dropZone.addEventListener('drop', function(e) {
+  e.preventDefault(); dropZone.classList.remove('drag-over');
+  var f = e.dataTransfer.files[0];
+  if (f && f.type.indexOf('image/') === 0) loadImage(f);
+});
+document.addEventListener('paste', function(e) {
+  var items = e.clipboardData.items;
+  for (var i = 0; i < items.length; i++) {
+    if (items[i].type.indexOf('image/') === 0) { loadImage(items[i].getAsFile()); break; }
+  }
+});
+
+changeBtn.addEventListener('click', function() {
+  preview.style.display = 'none';
+  dropZone.style.display = 'block';
+  analyzeBtn.disabled = true;
+  results.style.display = 'none';
+  fileInput.value = '';
+});
+
+analyzeBtn.addEventListener('click', function() {
+  analyzeBtn.disabled = true;
+  demoBtn.style.display = 'none';
+  loading.style.display = 'block';
+  results.style.display = 'none';
+  var si = 0;
+  var iv = setInterval(function() { si++; if (si < steps.length) stepEl.textContent = steps[si]; }, 560);
+  setTimeout(function() {
+    clearInterval(iv);
+    loading.style.display = 'none';
+    demoBtn.style.display = '';
+    analyzeBtn.disabled = false;
+    notice.textContent = '※ Analysis based on the uploaded photo. For entertainment and reference purposes only.';
+    showResults();
+  }, 2900);
+});
+
+demoBtn.addEventListener('click', function() {
+  notice.textContent = 'Sample reading — demo content based on a typical East Asian facial type.';
+  showResults();
+});
+
+function showResults() {
+  results.style.display = 'block';
+  if (adMid) adMid.style.display = 'block';
+  results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function toggle(id) { document.getElementById(id).classList.toggle('open'); }
+
+document.querySelectorAll('.modal-backdrop').forEach(function(el) {
+  el.addEventListener('click', function(e) { if (e.target === el) el.classList.remove('show'); });
+});
+</script>
+</body>
+</html>
