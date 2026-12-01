@@ -1,23 +1,23 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="사진 한 장으로 보는 관상 분석 — 초년·중년·말년 운세, MBTI 예측, 주역 분석, 재물운 개운법, 메이크업 스타일링 조언">
-<meta property="og:title" content="관상 분석">
-<meta property="og:description" content="사진 업로드 한 번으로 관상·주역·MBTI·재물운·스타일링을 분석합니다">
+<meta name="description" content="?ъ쭊 ???μ쑝濡?蹂대뒗 愿??遺꾩꽍 ??珥덈뀈쨌以묐뀈쨌留먮뀈 ?댁꽭, MBTI ?덉륫, 二쇱뿭 遺꾩꽍, ?щЪ??媛쒖슫踰? 硫붿씠?ъ뾽 ?ㅽ??쇰쭅 議곗뼵">
+<meta property="og:title" content="愿??遺꾩꽍">
+<meta property="og:description" content="?ъ쭊 ?낅줈????踰덉쑝濡?愿?겶룹＜??텺BTI쨌?щЪ?는룹뒪??쇰쭅??遺꾩꽍?⑸땲??>
 <meta property="og:type" content="website">
-<meta name="keywords" content="관상,관상학,인상학,주역,MBTI,재물운,개운법,관상분석,얼굴운세,스타일링">
+<meta name="keywords" content="愿??愿?곹븰,?몄긽??二쇱뿭,MBTI,?щЪ??媛쒖슫踰?愿?곷텇???쇨뎬?댁꽭,?ㅽ??쇰쭅">
 <meta name="robots" content="index, follow">
-<title>관상 분석 — 사진으로 보는 인상학·주역·MBTI·재물운</title>
+<title>愿??遺꾩꽍 ???ъ쭊?쇰줈 蹂대뒗 ?몄긽?쇑룹＜??텺BTI쨌?щЪ??/title>
 
-<!-- ★ Google AdSense 자동 광고 — publisher ID를 본인 ID로 교체하세요 -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXXX"
+<!-- ??Google AdSense ?먮룞 愿묎퀬 ??publisher ID瑜?蹂몄씤 ID濡?援먯껜?섏꽭??-->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9883814622945775"
      crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-/* ── Design tokens ── */
+/* ?? Design tokens ?? */
 :root {
   --bg: #F7F3EC;
   --bg-card: #FDFAF6;
@@ -43,7 +43,7 @@
   }
 }
 
-/* ── Reset & base ── */
+/* ?? Reset & base ?? */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
@@ -55,7 +55,7 @@ body {
 }
 img { max-width: 100%; display: block; }
 
-/* ── Hero ── */
+/* ?? Hero ?? */
 .hero {
   background: var(--bg-hero);
   text-align: center;
@@ -106,14 +106,14 @@ img { max-width: 100%; display: block; }
   letter-spacing: 0.08em;
 }
 
-/* ── Layout ── */
+/* ?? Layout ?? */
 .page-wrap {
   max-width: 900px;
   margin: 0 auto;
   padding: 2.5rem 1.5rem 4rem;
 }
 
-/* ── Upload zone ── */
+/* ?? Upload zone ?? */
 .upload-zone {
   background: var(--bg-card);
   border: 2px dashed var(--border);
@@ -148,7 +148,7 @@ img { max-width: 100%; display: block; }
   font-size: 0.85rem; font-weight: 500; pointer-events: none;
 }
 
-/* ── Photo preview ── */
+/* ?? Photo preview ?? */
 .photo-preview {
   display: none; text-align: center; margin-bottom: 1.8rem;
 }
@@ -167,7 +167,7 @@ img { max-width: 100%; display: block; }
   margin-top: 0.4rem; display: block; margin-inline: auto;
 }
 
-/* ── Action buttons ── */
+/* ?? Action buttons ?? */
 .btn-row {
   display: flex; gap: 0.9rem;
   justify-content: center; flex-wrap: wrap;
@@ -196,7 +196,7 @@ img { max-width: 100%; display: block; }
 }
 .btn-outline:hover { background: color-mix(in srgb, transparent 88%, var(--accent) 12%); }
 
-/* ── Loading ── */
+/* ?? Loading ?? */
 .loading-state { display: none; text-align: center; padding: 3rem 1rem; }
 .spinner {
   width: 44px; height: 44px;
@@ -209,7 +209,7 @@ img { max-width: 100%; display: block; }
 .load-label { font-size: 0.88rem; color: var(--fg-muted); }
 .load-step { font-size: 0.76rem; color: var(--fg-light); margin-top: 0.4rem; }
 
-/* ── Results ── */
+/* ?? Results ?? */
 .results { display: none; }
 .result-notice {
   border-radius: 10px; padding: 1rem 1.4rem;
@@ -219,7 +219,7 @@ img { max-width: 100%; display: block; }
   border: 1px solid color-mix(in srgb, var(--border) 55%, var(--accent) 45%);
 }
 
-/* ── Section cards ── */
+/* ?? Section cards ?? */
 .sec-card {
   background: var(--bg-card);
   border-radius: 18px; margin-bottom: 1.1rem; overflow: hidden;
@@ -252,7 +252,7 @@ img { max-width: 100%; display: block; }
 .sec-body { display: none; padding: 0 1.5rem 1.5rem; border-top: 1px solid var(--border); }
 .sec-card.open .sec-body { display: block; }
 
-/* ── Life stages ── */
+/* ?? Life stages ?? */
 .stage {
   border-radius: 11px; padding: 1.1rem 1.2rem;
   margin-top: 1.1rem; border-left: 4px solid;
@@ -272,7 +272,7 @@ img { max-width: 100%; display: block; }
 .sub-row-title { font-size: 0.78rem; font-weight: 700; color: var(--fg-muted); letter-spacing: 0.06em; margin-bottom: 0.3rem; }
 .sub-row-body { font-size: 0.83rem; line-height: 1.9; color: var(--fg); }
 
-/* ── MBTI ── */
+/* ?? MBTI ?? */
 .mbti-box {
   display: flex; align-items: center; gap: 1.5rem;
   background: linear-gradient(135deg,#1A2460,#352870);
@@ -286,13 +286,13 @@ img { max-width: 100%; display: block; }
 .mbti-desc { font-size: 0.8rem; color: rgba(170,196,255,0.72); line-height: 1.7; }
 .mbti-reason { font-size: 0.84rem; line-height: 1.95; color: var(--fg); margin-top: 0.6rem; }
 
-/* ── Hexagram ── */
+/* ?? Hexagram ?? */
 .hex-box { text-align: center; padding: 1.4rem 0 0.6rem; }
 .hex-name { font-family: 'Noto Serif KR', serif; font-size: 1.7rem; font-weight: 700; color: var(--accent); letter-spacing: 0.15em; }
 .hex-sub { font-size: 0.8rem; color: var(--fg-muted); margin-top: 0.3rem; letter-spacing: 0.1em; }
 .hex-body { font-size: 0.85rem; line-height: 1.95; color: var(--fg); margin-top: 0.8rem; }
 
-/* ── Tip list ── */
+/* ?? Tip list ?? */
 .tip-list { list-style: none; margin-top: 0.6rem; }
 .tip-list li {
   display: flex; gap: 0.9rem; align-items: flex-start;
@@ -308,7 +308,7 @@ img { max-width: 100%; display: block; }
   font-size: 0.7rem; font-weight: 700; margin-top: 0.2em;
 }
 
-/* ── Style grid ── */
+/* ?? Style grid ?? */
 .style-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
   gap: 0.9rem; margin-top: 0.9rem;
@@ -325,7 +325,7 @@ img { max-width: 100%; display: block; }
 }
 .style-item-body { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.72; }
 
-/* ── Ad units ── */
+/* ?? Ad units ?? */
 .ad-unit {
   width: 100%; overflow: hidden;
   margin: 1.6rem 0; text-align: center;
@@ -337,7 +337,7 @@ img { max-width: 100%; display: block; }
   display: block;
 }
 
-/* ── Privacy modal ── */
+/* ?? Privacy modal ?? */
 .modal-backdrop {
   display: none; position: fixed; inset: 0;
   background: rgba(0,0,0,0.6); z-index: 100;
@@ -361,7 +361,7 @@ img { max-width: 100%; display: block; }
   margin-inline:auto;
 }
 
-/* ── Footer ── */
+/* ?? Footer ?? */
 .site-footer {
   font-size: 0.74rem; color: var(--fg-light); text-align: center;
   margin-top: 2.5rem; padding: 1.4rem 0 2rem;
@@ -374,7 +374,7 @@ img { max-width: 100%; display: block; }
   text-decoration:underline; padding:0;
 }
 
-/* ── Responsive ── */
+/* ?? Responsive ?? */
 @media (max-width: 540px) {
   .page-wrap { padding-inline: 1rem; }
   .style-grid { grid-template-columns: 1fr 1fr; }
@@ -390,28 +390,28 @@ img { max-width: 100%; display: block; }
 </head>
 <body>
 
-<!-- ── Hero ── -->
+<!-- ?? Hero ?? -->
 <header class="hero">
-  <span class="hero-rune">☰ ☵ ☶ ☷</span>
-  <h1>관상 분석</h1>
-  <p class="hero-sub">사진 한 장으로 보는 인상학 · 운세 · 개운법</p>
+  <span class="hero-rune">????????/span>
+  <h1>愿??遺꾩꽍</h1>
+  <p class="hero-sub">?ъ쭊 ???μ쑝濡?蹂대뒗 ?몄긽??쨌 ?댁꽭 쨌 媛쒖슫踰?/p>
   <div class="hero-tags">
-    <span class="hero-tag">관상학</span>
-    <span class="hero-tag">주역</span>
+    <span class="hero-tag">愿?곹븰</span>
+    <span class="hero-tag">二쇱뿭</span>
     <span class="hero-tag">MBTI</span>
-    <span class="hero-tag">재물운</span>
-    <span class="hero-tag">스타일링</span>
+    <span class="hero-tag">?щЪ??/span>
+    <span class="hero-tag">?ㅽ??쇰쭅</span>
   </div>
 </header>
 
 <main class="page-wrap">
 
-  <!-- 광고 ①: 상단 (히어로 직후) — 반응형 배너 -->
+  <!-- 愿묎퀬 ?? ?곷떒 (?덉뼱濡?吏곹썑) ??諛섏쓳??諛곕꼫 -->
   <div class="ad-unit">
-    <span class="ad-label">광고</span>
+    <span class="ad-label">愿묎퀬</span>
     <ins class="adsbygoogle"
          style="display:block"
-         data-ad-client="ca-pub-XXXXXXXXXXXXXXXXX"
+         data-ad-client="ca-pub-9883814622945775"
          data-ad-slot="1111111111"
          data-ad-format="auto"
          data-full-width-responsive="true"></ins>
@@ -420,42 +420,42 @@ img { max-width: 100%; display: block; }
 
   <!-- Upload -->
   <div class="upload-zone" id="dropZone">
-    <div class="upload-icon">◎</div>
-    <p class="upload-title">사진을 올려주세요</p>
+    <div class="upload-icon">??/div>
+    <p class="upload-title">?ъ쭊???щ젮二쇱꽭??/p>
     <p class="upload-desc">
-      파일 선택 · 드래그 앤 드롭 · 클립보드 붙여넣기 (Ctrl+V)<br>
-      <small style="font-size:0.74rem;opacity:0.65;">JPG · PNG · WEBP 지원 · 이미지는 브라우저 내에서만 처리됩니다</small>
+      ?뚯씪 ?좏깮 쨌 ?쒕옒洹????쒕∼ 쨌 ?대┰蹂대뱶 遺숈뿬?ｊ린 (Ctrl+V)<br>
+      <small style="font-size:0.74rem;opacity:0.65;">JPG 쨌 PNG 쨌 WEBP 吏??쨌 ?대?吏??釉뚮씪?곗? ?댁뿉?쒕쭔 泥섎━?⑸땲??/small>
     </p>
-    <span class="upload-cta">파일 선택</span>
+    <span class="upload-cta">?뚯씪 ?좏깮</span>
     <input type="file" id="fileInput" accept="image/*">
   </div>
 
   <!-- Preview -->
   <div class="photo-preview" id="photoPreview">
-    <img id="photoImg" src="" alt="분석할 사진">
-    <p class="photo-label">사진이 준비되었습니다</p>
-    <button class="btn-change" id="changeBtn">다른 사진 선택</button>
+    <img id="photoImg" src="" alt="遺꾩꽍???ъ쭊">
+    <p class="photo-label">?ъ쭊??以鍮꾨릺?덉뒿?덈떎</p>
+    <button class="btn-change" id="changeBtn">?ㅻⅨ ?ъ쭊 ?좏깮</button>
   </div>
 
   <!-- Buttons -->
   <div class="btn-row">
-    <button class="btn btn-primary" id="analyzeBtn" disabled>관상 분석하기</button>
-    <button class="btn btn-outline" id="demoBtn">샘플 분석 보기</button>
+    <button class="btn btn-primary" id="analyzeBtn" disabled>愿??遺꾩꽍?섍린</button>
+    <button class="btn btn-outline" id="demoBtn">?섑뵆 遺꾩꽍 蹂닿린</button>
   </div>
 
   <!-- Loading -->
   <div class="loading-state" id="loadingState">
     <div class="spinner"></div>
-    <p class="load-label">관상을 분석하는 중입니다…</p>
-    <p class="load-step" id="loadStep">이마 · 눈썹 · 눈 분석 중</p>
+    <p class="load-label">愿?곸쓣 遺꾩꽍?섎뒗 以묒엯?덈떎??/p>
+    <p class="load-step" id="loadStep">?대쭏 쨌 ?덉뜾 쨌 ??遺꾩꽍 以?/p>
   </div>
 
-  <!-- 광고 ②: 분석 결과 위 (클릭 전환율 높은 위치) -->
+  <!-- 愿묎퀬 ?? 遺꾩꽍 寃곌낵 ??(?대┃ ?꾪솚???믪? ?꾩튂) -->
   <div class="ad-unit" id="adMid" style="display:none">
-    <span class="ad-label">광고</span>
+    <span class="ad-label">愿묎퀬</span>
     <ins class="adsbygoogle"
          style="display:block"
-         data-ad-client="ca-pub-XXXXXXXXXXXXXXXXX"
+         data-ad-client="ca-pub-9883814622945775"
          data-ad-slot="2222222222"
          data-ad-format="auto"
          data-full-width-responsive="true"></ins>
@@ -465,54 +465,54 @@ img { max-width: 100%; display: block; }
   <!-- Results -->
   <section class="results" id="results">
     <div class="result-notice" id="resultNotice">
-      ※ 본 분석은 전통 관상학·주역을 기반으로 한 참고용 콘텐츠입니다. 오락적 목적으로 감상해 주세요.
+      ??蹂?遺꾩꽍? ?꾪넻 愿?곹븰쨌二쇱뿭??湲곕컲?쇰줈 ??李멸퀬??肄섑뀗痢좎엯?덈떎. ?ㅻ씫??紐⑹쟻?쇰줈 媛먯긽??二쇱꽭??
     </div>
 
-    <!-- 1. 관상 -->
+    <!-- 1. 愿??-->
     <div class="sec-card open" id="sec1">
       <div class="sec-head" onclick="toggle('sec1')">
-        <div class="sec-ico i-gold">☀</div>
+        <div class="sec-ico i-gold">?</div>
         <div class="sec-meta">
-          <span class="sec-eyebrow">01 · 관상 분석</span>
-          <span class="sec-title">초년 · 중년 · 말년 운세</span>
+          <span class="sec-eyebrow">01 쨌 愿??遺꾩꽍</span>
+          <span class="sec-title">珥덈뀈 쨌 以묐뀈 쨌 留먮뀈 ?댁꽭</span>
         </div>
-        <span class="sec-chev">▼</span>
+        <span class="sec-chev">??/span>
       </div>
       <div class="sec-body">
         <div class="stage stage-a">
-          <p class="stage-label">초년운 (1세 ~ 30세)</p>
-          <p class="stage-text">이마가 넓고 둥글게 발달하여 부모의 덕이 풍성하고 어린 시절 풍요로운 환경에서 성장할 상입니다. 이마 중앙 부위가 약간 편평한 편으로 10대 중반 한때 자아 정체성 혼란기를 겪을 수 있으나, 눈빛이 맑고 강하여 스스로 극복하는 힘이 있습니다. 눈썹이 길고 아름답게 뻗어 있어 형제·자매와 우애가 깊으나, 눈썹 꼬리가 미세하게 내려앉아 가까운 이와 사소한 오해로 인한 갈등이 생길 수 있습니다.</p>
+          <p class="stage-label">珥덈뀈??(1??~ 30??</p>
+          <p class="stage-text">?대쭏媛 ?볤퀬 ?κ?寃?諛쒕떖?섏뿬 遺紐⑥쓽 ?뺤씠 ?띿꽦?섍퀬 ?대┛ ?쒖젅 ?띿슂濡쒖슫 ?섍꼍?먯꽌 ?깆옣???곸엯?덈떎. ?대쭏 以묒븰 遺?꾧? ?쎄컙 ?명룊???몄쑝濡?10? 以묐컲 ?쒕븣 ?먯븘 ?뺤껜???쇰?湲곕? 寃れ쓣 ???덉쑝?? ?덈튆??留묎퀬 媛뺥븯???ㅼ뒪濡?洹밸났?섎뒗 ?섏씠 ?덉뒿?덈떎. ?덉뜾??湲멸퀬 ?꾨쫫?듦쾶 六쀬뼱 ?덉뼱 ?뺤젣쨌?먮ℓ? ?곗븷媛 源딆쑝?? ?덉뜾 瑗щ━媛 誘몄꽭?섍쾶 ?대젮?됱븘 媛源뚯슫 ?댁? ?ъ냼???ㅽ빐濡??명븳 媛덈벑???앷만 ???덉뒿?덈떎.</p>
           <div class="sub-row">
-            <p class="sub-row-title">👥 사람들과의 관계</p>
-            <p class="sub-row-body">밝고 활달한 성격으로 주변에 친구가 많으나 속 깊은 곳에서는 외로움을 타는 편입니다. 눈 주변의 형태로 보아 귀인의 도움으로 중요한 기회를 얻으며, 은사·어른에게 귀여움을 받는 운이 강합니다.</p>
+            <p class="sub-row-title">?뫁 ?щ엺?ㅺ낵??愿怨?/p>
+            <p class="sub-row-body">諛앷퀬 ?쒕떖???깃꺽?쇰줈 二쇰???移쒓뎄媛 留롮쑝????源딆? 怨녹뿉?쒕뒗 ?몃줈???????몄엯?덈떎. ??二쇰????뺥깭濡?蹂댁븘 洹?몄쓽 ?꾩??쇰줈 以묒슂??湲고쉶瑜??살쑝硫? ???룹뼱瑜몄뿉寃?洹?ъ???諛쏅뒗 ?댁씠 媛뺥빀?덈떎.</p>
           </div>
           <div class="sub-row">
-            <p class="sub-row-title">💼 직업운</p>
-            <p class="sub-row-body">창의적이고 감수성이 풍부하여 예술·문화·미디어 관련 분야와 인연이 깊습니다. 학업운이 있어 학창 시절 두각을 나타내며 재능 발견의 시기가 이른 편입니다.</p>
+            <p class="sub-row-title">?뮳 吏곸뾽??/p>
+            <p class="sub-row-body">李쎌쓽?곸씠怨?媛먯닔?깆씠 ?띾??섏뿬 ?덉닠쨌臾명솕쨌誘몃뵒??愿??遺꾩빞? ?몄뿰??源딆뒿?덈떎. ?숈뾽?댁씠 ?덉뼱 ?숈갹 ?쒖젅 ?먭컖???섑??대ŉ ?щ뒫 諛쒓껄???쒓린媛 ?대Ⅸ ?몄엯?덈떎.</p>
           </div>
         </div>
         <div class="stage stage-b">
-          <p class="stage-label">중년운 (31세 ~ 55세)</p>
-          <p class="stage-text">코가 오뚝하고 콧방울이 적당히 풍성하여 재물이 모이는 상입니다. 광대뼈가 적당히 발달하여 사회적 활동력과 추진력이 강하며, 직장이나 사업에서 중요한 위치에 오를 수 있는 귀한 상입니다. 단, 광대뼈가 눈보다 과도하게 돌출된 경우 고집이 세어 타인과 마찰이 생길 수 있으니 유연한 소통이 중요합니다. 눈 아래 와잠(臥蠶)이 발달하면 이성운이 풍성하나 지나치면 색난(色難)을 조심해야 합니다.</p>
+          <p class="stage-label">以묐뀈??(31??~ 55??</p>
+          <p class="stage-text">肄붽? ?ㅻ슍?섍퀬 肄㏓갑?몄씠 ?곷떦???띿꽦?섏뿬 ?щЪ??紐⑥씠???곸엯?덈떎. 愿묐?堉덇? ?곷떦??諛쒕떖?섏뿬 ?ы쉶???쒕룞?κ낵 異붿쭊?μ씠 媛뺥븯硫? 吏곸옣?대굹 ?ъ뾽?먯꽌 以묒슂???꾩튂???ㅻ? ???덈뒗 洹???곸엯?덈떎. ?? 愿묐?堉덇? ?덈낫??怨쇰룄?섍쾶 ?뚯텧??寃쎌슦 怨좎쭛???몄뼱 ??멸낵 留덉같???앷만 ???덉쑝???좎뿰???뚰넻??以묒슂?⑸땲?? ???꾨옒 ????θ졅)??諛쒕떖?섎㈃ ?댁꽦?댁씠 ?띿꽦?섎굹 吏?섏튂硫??됰궃(?꿴썵)??議곗떖?댁빞 ?⑸땲??</p>
           <div class="sub-row">
-            <p class="sub-row-title">👥 사람들과의 관계</p>
-            <p class="sub-row-body">카리스마 있는 리더십으로 많은 이들을 이끄는 위치에 서게 됩니다. 명성이 높아질수록 주변의 시기와 질투에 각별한 주의가 필요하며, 진심 어린 측근 한두 명을 가까이 두는 것이 중요합니다.</p>
+            <p class="sub-row-title">?뫁 ?щ엺?ㅺ낵??愿怨?/p>
+            <p class="sub-row-body">移대━?ㅻ쭏 ?덈뒗 由щ뜑??쑝濡?留롮? ?대뱾???대걚???꾩튂???쒓쾶 ?⑸땲?? 紐낆꽦???믪븘吏덉닔濡?二쇰????쒓린? 吏덊닾??媛곷퀎??二쇱쓽媛 ?꾩슂?섎ŉ, 吏꾩떖 ?대┛ 痢↔렐 ?쒕몢 紐낆쓣 媛源뚯씠 ?먮뒗 寃껋씠 以묒슂?⑸땲??</p>
           </div>
           <div class="sub-row">
-            <p class="sub-row-title">💼 직업운</p>
-            <p class="sub-row-body">직업적으로 가장 큰 성취를 이루는 황금기입니다. 연예·예술·교육·방송·콘텐츠 분야에서 두각을 나타내며 사회적 명성을 쌓을 수 있는 시기입니다.</p>
+            <p class="sub-row-title">?뮳 吏곸뾽??/p>
+            <p class="sub-row-body">吏곸뾽?곸쑝濡?媛?????깆랬瑜??대（???⑷툑湲곗엯?덈떎. ?곗삁쨌?덉닠쨌援먯쑁쨌諛⑹넚쨌肄섑뀗痢?遺꾩빞?먯꽌 ?먭컖???섑??대ŉ ?ы쉶??紐낆꽦???볦쓣 ???덈뒗 ?쒓린?낅땲??</p>
           </div>
         </div>
         <div class="stage stage-c">
-          <p class="stage-label">말년운 (56세 이후)</p>
-          <p class="stage-text">턱이 넓고 단단하여 말년에 안정된 생활을 누릴 상입니다. 입술이 도톰하고 단정하여 복이 많으며 말년에 자녀의 덕을 보는 운이 있습니다. 귀의 형태가 적당하고 귓불이 도톰하여 건강하고 장수할 수 있는 귀상(貴相)입니다. 단, 인중이 짧은 편이면 60대 초반 건강 관리에 각별한 주의가 필요합니다.</p>
+          <p class="stage-label">留먮뀈??(56???댄썑)</p>
+          <p class="stage-text">?깆씠 ?볤퀬 ?⑤떒?섏뿬 留먮뀈???덉젙???앺솢???꾨┫ ?곸엯?덈떎. ?낆닠???꾪넱?섍퀬 ?⑥젙?섏뿬 蹂듭씠 留롮쑝硫?留먮뀈???먮????뺤쓣 蹂대뒗 ?댁씠 ?덉뒿?덈떎. 洹???뺥깭媛 ?곷떦?섍퀬 洹볥텋???꾪넱?섏뿬 嫄닿컯?섍퀬 ?μ닔?????덈뒗 洹??縕당쎑)?낅땲?? ?? ?몄쨷??吏㏃? ?몄씠硫?60? 珥덈컲 嫄닿컯 愿由ъ뿉 媛곷퀎??二쇱쓽媛 ?꾩슂?⑸땲??</p>
           <div class="sub-row">
-            <p class="sub-row-title">👥 사람들과의 관계</p>
-            <p class="sub-row-body">말년에는 주변에 따르는 사람이 많으며 가족의 사랑을 풍성하게 받습니다. 지역 사회나 단체에서 존경받는 역할을 맡게 될 수 있습니다.</p>
+            <p class="sub-row-title">?뫁 ?щ엺?ㅺ낵??愿怨?/p>
+            <p class="sub-row-body">留먮뀈?먮뒗 二쇰????곕Ⅴ???щ엺??留롮쑝硫?媛議깆쓽 ?щ옉???띿꽦?섍쾶 諛쏆뒿?덈떎. 吏???ы쉶???⑥껜?먯꽌 議닿꼍諛쏅뒗 ??븷??留↔쾶 ?????덉뒿?덈떎.</p>
           </div>
           <div class="sub-row">
-            <p class="sub-row-title">💼 직업운</p>
-            <p class="sub-row-body">후배를 가르치거나 멘토 역할을 하며 사회적 가치를 나누게 됩니다. 은퇴 이후에도 사회적 명성이 유지되며 여유 있는 노후를 보낼 수 있습니다.</p>
+            <p class="sub-row-title">?뮳 吏곸뾽??/p>
+            <p class="sub-row-body">?꾨같瑜?媛瑜댁튂嫄곕굹 硫섑넗 ??븷???섎ŉ ?ы쉶??媛移섎? ?섎늻寃??⑸땲?? ????댄썑?먮룄 ?ы쉶??紐낆꽦???좎??섎ŉ ?ъ쑀 ?덈뒗 ?명썑瑜?蹂대궪 ???덉뒿?덈떎.</p>
           </div>
         </div>
       </div>
@@ -521,35 +521,35 @@ img { max-width: 100%; display: block; }
     <!-- 2. MBTI -->
     <div class="sec-card" id="sec2">
       <div class="sec-head" onclick="toggle('sec2')">
-        <div class="sec-ico i-indigo">◈</div>
+        <div class="sec-ico i-indigo">??/div>
         <div class="sec-meta">
-          <span class="sec-eyebrow">02 · 인상 분석</span>
-          <span class="sec-title">MBTI 예측</span>
+          <span class="sec-eyebrow">02 쨌 ?몄긽 遺꾩꽍</span>
+          <span class="sec-title">MBTI ?덉륫</span>
         </div>
-        <span class="sec-chev">▼</span>
+        <span class="sec-chev">??/span>
       </div>
       <div class="sec-body">
         <div class="mbti-box">
           <div class="mbti-code">INFJ</div>
           <div>
-            <div class="mbti-name">옹호자형 (The Advocate)</div>
-            <div class="mbti-desc">조용하지만 강한 신념을 가진 이상주의자<br>깊은 공감 능력과 뛰어난 직관력의 소유자</div>
+            <div class="mbti-name">?뱁샇?먰삎 (The Advocate)</div>
+            <div class="mbti-desc">議곗슜?섏?留?媛뺥븳 ?좊뀗??媛吏??댁긽二쇱쓽??br>源딆? 怨듦컧 ?λ젰怨??곗뼱??吏곴??μ쓽 ?뚯쑀??/div>
           </div>
         </div>
-        <p class="mbti-reason">눈빛이 강하고 직선적이며 표정 관리가 잘 되어 있어 <strong>I(내향)</strong> 성향이 엿보입니다. 이마가 넓고 눈이 크고 맑아 <strong>직관력(N)</strong>이 발달되어 있습니다. 눈 주변에 감정선이 발달하고 전체적인 인상이 부드럽고 따뜻하여 <strong>F(감정형)</strong> 성향이 강하며, 입술 선이 단호하며 목적의식이 강한 인상으로 <strong>J(판단형)</strong>으로 판단됩니다.</p>
-        <p style="font-size:0.74rem;color:var(--fg-light);margin-top:0.6rem;">※ 외형적 특징을 기반으로 한 참고용 예측입니다. 정확한 MBTI는 공식 검사를 이용하세요.</p>
+        <p class="mbti-reason">?덈튆??媛뺥븯怨?吏곸꽑?곸씠硫??쒖젙 愿由ш? ???섏뼱 ?덉뼱 <strong>I(?댄뼢)</strong> ?깊뼢???용낫?낅땲?? ?대쭏媛 ?볤퀬 ?덉씠 ?ш퀬 留묒븘 <strong>吏곴???N)</strong>??諛쒕떖?섏뼱 ?덉뒿?덈떎. ??二쇰???媛먯젙?좎씠 諛쒕떖?섍퀬 ?꾩껜?곸씤 ?몄긽??遺?쒕읇怨??곕쑜?섏뿬 <strong>F(媛먯젙??</strong> ?깊뼢??媛뺥븯硫? ?낆닠 ?좎씠 ?⑦샇?섎ŉ 紐⑹쟻?섏떇??媛뺥븳 ?몄긽?쇰줈 <strong>J(?먮떒??</strong>?쇰줈 ?먮떒?⑸땲??</p>
+        <p style="font-size:0.74rem;color:var(--fg-light);margin-top:0.6rem;">???명삎???뱀쭠??湲곕컲?쇰줈 ??李멸퀬???덉륫?낅땲?? ?뺥솗??MBTI??怨듭떇 寃?щ? ?댁슜?섏꽭??</p>
       </div>
     </div>
 
-    <!-- 3. 주역 -->
+    <!-- 3. 二쇱뿭 -->
     <div class="sec-card" id="sec3">
       <div class="sec-head" onclick="toggle('sec3')">
-        <div class="sec-ico i-jade">☰</div>
+        <div class="sec-ico i-jade">??/div>
         <div class="sec-meta">
-          <span class="sec-eyebrow">03 · 역학 분석</span>
-          <span class="sec-title">주역(周易)에 의한 분석</span>
+          <span class="sec-eyebrow">03 쨌 ??븰 遺꾩꽍</span>
+          <span class="sec-title">二쇱뿭(?ⓩ삌)???섑븳 遺꾩꽍</span>
         </div>
-        <span class="sec-chev">▼</span>
+        <span class="sec-chev">??/span>
       </div>
       <div class="sec-body">
         <div class="hex-box">
@@ -561,77 +561,77 @@ img { max-width: 100%; display: block; }
             <div style="display:flex;width:80%;gap:20%;"><div style="height:6px;flex:1;background:var(--accent);border-radius:3px;"></div><div style="height:6px;flex:1;background:var(--accent);border-radius:3px;"></div></div>
             <div style="height:6px;width:80%;background:var(--accent);border-radius:3px;"></div>
           </div>
-          <div class="hex-name">山火賁 (22괘)</div>
-          <div class="hex-sub">산화비 · 꾸밈과 문명의 괘</div>
+          <div class="hex-name">掠긺겓蘊?(22愿?</div>
+          <div class="hex-sub">?고솕鍮?쨌 袁몃컝怨?臾몃챸??愿?/div>
         </div>
-        <p class="hex-body">관상의 형태를 주역 괘로 분석하면, 얼굴 전체 형태가 위가 넓고 아래로 갈수록 균형 있게 모이는 형상으로 <strong>山火賁(산화비) 괘</strong>의 형상과 닮아 있습니다. 비괘(賁卦)는 <em>외면의 아름다움과 내면의 열정이 조화를 이루는 괘</em>입니다. 겉으로는 화려하고 세련되어 보이나 그 안에 치밀한 계획과 강한 의지를 품고 있는 형상입니다.</p>
-        <p class="hex-body" style="margin-top:0.7rem;">비괘는 창의성과 미적 감각이 뛰어나 예술·문화 분야에서 성과를 거두게 됨을 암시합니다. 단, <strong>과도한 완벽주의와 이상주의</strong>로 인해 현실과의 괴리감을 느낄 수 있으므로 현실적 판단을 균형 있게 유지하는 것이 중요합니다.</p>
-        <p class="hex-body" style="margin-top:0.7rem;"><strong>핵심 조언:</strong> 겉모습에 치중하기보다 내면의 본질을 가꾸는 데 집중하면 큰 성취를 이룰 수 있습니다. 40대 이후 중대한 변화의 기운이 있으니 새로운 도전을 두려워하지 마십시오.</p>
+        <p class="hex-body">愿?곸쓽 ?뺥깭瑜?二쇱뿭 愿섎줈 遺꾩꽍?섎㈃, ?쇨뎬 ?꾩껜 ?뺥깭媛 ?꾧? ?볤퀬 ?꾨옒濡?媛덉닔濡?洹좏삎 ?덇쾶 紐⑥씠???뺤긽?쇰줈 <strong>掠긺겓蘊??고솕鍮? 愿?/strong>???뺤긽怨???븘 ?덉뒿?덈떎. 鍮꾧킌(蘊곩뜣)??<em>?몃㈃???꾨쫫?ㅼ?怨??대㈃???댁젙??議고솕瑜??대（??愿?/em>?낅땲?? 寃됱쑝濡쒕뒗 ?붾젮?섍퀬 ?몃젴?섏뼱 蹂댁씠??洹??덉뿉 移섎???怨꾪쉷怨?媛뺥븳 ?섏?瑜??덇퀬 ?덈뒗 ?뺤긽?낅땲??</p>
+        <p class="hex-body" style="margin-top:0.7rem;">鍮꾧킌??李쎌쓽?깃낵 誘몄쟻 媛먭컖???곗뼱???덉닠쨌臾명솕 遺꾩빞?먯꽌 ?깃낵瑜?嫄곕몢寃??⑥쓣 ?붿떆?⑸땲?? ?? <strong>怨쇰룄???꾨꼍二쇱쓽? ?댁긽二쇱쓽</strong>濡??명빐 ?꾩떎怨쇱쓽 愿대━媛먯쓣 ?먮굜 ???덉쑝誘濡??꾩떎???먮떒??洹좏삎 ?덇쾶 ?좎??섎뒗 寃껋씠 以묒슂?⑸땲??</p>
+        <p class="hex-body" style="margin-top:0.7rem;"><strong>?듭떖 議곗뼵:</strong> 寃됰え?듭뿉 移섏쨷?섍린蹂대떎 ?대㈃??蹂몄쭏??媛袁몃뒗 ??吏묒쨷?섎㈃ ???깆랬瑜??대０ ???덉뒿?덈떎. 40? ?댄썑 以묐???蹂?붿쓽 湲곗슫???덉쑝???덈줈???꾩쟾???먮젮?뚰븯吏 留덉떗?쒖삤.</p>
       </div>
     </div>
 
-    <!-- 광고 ③: 콘텐츠 중간 (섹션 3 후) -->
+    <!-- 愿묎퀬 ?? 肄섑뀗痢?以묎컙 (?뱀뀡 3 ?? -->
     <div class="ad-unit">
-      <span class="ad-label">광고</span>
+      <span class="ad-label">愿묎퀬</span>
       <ins class="adsbygoogle"
            style="display:block; text-align:center;"
            data-ad-layout="in-article"
            data-ad-format="fluid"
-           data-ad-client="ca-pub-XXXXXXXXXXXXXXXXX"
+           data-ad-client="ca-pub-9883814622945775"
            data-ad-slot="3333333333"></ins>
       <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
     </div>
 
-    <!-- 4. 재물운 -->
+    <!-- 4. ?щЪ??-->
     <div class="sec-card" id="sec4">
       <div class="sec-head" onclick="toggle('sec4')">
-        <div class="sec-ico i-red">◆</div>
+        <div class="sec-ico i-red">??/div>
         <div class="sec-meta">
-          <span class="sec-eyebrow">04 · 재물운</span>
-          <span class="sec-title">재물운을 높이는 개운법</span>
+          <span class="sec-eyebrow">04 쨌 ?щЪ??/span>
+          <span class="sec-title">?щЪ?댁쓣 ?믪씠??媛쒖슫踰?/span>
         </div>
-        <span class="sec-chev">▼</span>
+        <span class="sec-chev">??/span>
       </div>
       <div class="sec-body">
         <ul class="tip-list">
-          <li><span class="tip-num">1</span><div><strong>콧방울 마사지</strong> — 매일 아침 엄지와 검지로 콧방울 부위를 살살 원을 그리며 마사지하면 금성(金星) 부위가 활성화되어 재물의 흐름이 원활해집니다. 1회 30초, 하루 3회 권장.</div></li>
-          <li><span class="tip-num">2</span><div><strong>황금색 액세서리 착용</strong> — 금 계열의 귀걸이나 목걸이를 착용하면 재물운이 상승합니다. 특히 왼쪽 귀에 금 귀걸이를 착용하는 것이 효과적입니다.</div></li>
-          <li><span class="tip-num">3</span><div><strong>북동방향(간방·艮方) 정리</strong> — 집의 북동쪽 귀퉁이를 깨끗하게 정리하고 황수정 또는 시트린 수정을 배치하면 재물 기운이 활성화됩니다.</div></li>
-          <li><span class="tip-num">4</span><div><strong>이마 클렌징과 보습</strong> — 이마는 하늘의 복을 받는 곳으로, 항상 깨끗하고 맑게 유지하며 충분히 보습하는 것이 초년·중년 운을 높이는 기본 개운법입니다.</div></li>
-          <li><span class="tip-num">5</span><div><strong>황금 지갑 사용</strong> — 지갑을 붉은색 또는 황금색으로 교체하면 금전 기운이 모이는 효과가 있습니다. 묵은 영수증을 제거하고 항상 정리된 상태를 유지하세요.</div></li>
-          <li><span class="tip-num">6</span><div><strong>갑진일(甲辰日) 재물 기도</strong> — 갑진일에 황금색 양초와 함께 재물이 풍성해지기를 기원하는 의식을 행하면 재운 상승에 도움이 됩니다.</div></li>
+          <li><span class="tip-num">1</span><div><strong>肄㏓갑??留덉궗吏</strong> ??留ㅼ씪 ?꾩묠 ?꾩?? 寃吏濡?肄㏓갑??遺?꾨? ?댁궡 ?먯쓣 洹몃━硫?留덉궗吏?섎㈃ 湲덉꽦(?묉삜) 遺?꾧? ?쒖꽦?붾릺???щЪ???먮쫫???먰솢?댁쭛?덈떎. 1??30珥? ?섎（ 3??沅뚯옣.</div></li>
+          <li><span class="tip-num">2</span><div><strong>?⑷툑???≪꽭?쒕━ 李⑹슜</strong> ??湲?怨꾩뿴??洹嫄몄씠??紐⑷구?대? 李⑹슜?섎㈃ ?щЪ?댁씠 ?곸듅?⑸땲?? ?뱁엳 ?쇱そ 洹??湲?洹嫄몄씠瑜?李⑹슜?섎뒗 寃껋씠 ?④낵?곸엯?덈떎.</div></li>
+          <li><span class="tip-num">3</span><div><strong>遺곷룞諛⑺뼢(媛꾨갑쨌??뼶) ?뺣━</strong> ??吏묒쓽 遺곷룞履?洹?곸씠瑜?源⑤걮?섍쾶 ?뺣━?섍퀬 ?⑹닔???먮뒗 ?쒗듃由??섏젙??諛곗튂?섎㈃ ?щЪ 湲곗슫???쒖꽦?붾맗?덈떎.</div></li>
+          <li><span class="tip-num">4</span><div><strong>?대쭏 ?대젋吏뺢낵 蹂댁뒿</strong> ???대쭏???섎뒛??蹂듭쓣 諛쏅뒗 怨녹쑝濡? ??긽 源⑤걮?섍퀬 留묎쾶 ?좎??섎ŉ 異⑸텇??蹂댁뒿?섎뒗 寃껋씠 珥덈뀈쨌以묐뀈 ?댁쓣 ?믪씠??湲곕낯 媛쒖슫踰뺤엯?덈떎.</div></li>
+          <li><span class="tip-num">5</span><div><strong>?⑷툑 吏媛??ъ슜</strong> ??吏媛묒쓣 遺됱????먮뒗 ?⑷툑?됱쑝濡?援먯껜?섎㈃ 湲덉쟾 湲곗슫??紐⑥씠???④낵媛 ?덉뒿?덈떎. 臾듭? ?곸닔利앹쓣 ?쒓굅?섍퀬 ??긽 ?뺣━???곹깭瑜??좎??섏꽭??</div></li>
+          <li><span class="tip-num">6</span><div><strong>媛묒쭊???꿱쒼?? ?щЪ 湲곕룄</strong> ??媛묒쭊?쇱뿉 ?⑷툑???묒큹? ?④퍡 ?щЪ???띿꽦?댁?湲곕? 湲곗썝?섎뒗 ?섏떇???됲븯硫??ъ슫 ?곸듅???꾩????⑸땲??</div></li>
         </ul>
       </div>
     </div>
 
-    <!-- 5. 스타일링 -->
+    <!-- 5. ?ㅽ??쇰쭅 -->
     <div class="sec-card" id="sec5">
       <div class="sec-head" onclick="toggle('sec5')">
-        <div class="sec-ico i-violet">✦</div>
+        <div class="sec-ico i-violet">??/div>
         <div class="sec-meta">
-          <span class="sec-eyebrow">05 · 스타일링</span>
-          <span class="sec-title">보완 메이크업 · 스타일링 조언</span>
+          <span class="sec-eyebrow">05 쨌 ?ㅽ??쇰쭅</span>
+          <span class="sec-title">蹂댁셿 硫붿씠?ъ뾽 쨌 ?ㅽ??쇰쭅 議곗뼵</span>
         </div>
-        <span class="sec-chev">▼</span>
+        <span class="sec-chev">??/span>
       </div>
       <div class="sec-body">
         <div class="style-grid">
-          <div class="style-item"><div class="style-item-title">헤어라인 볼륨</div><div class="style-item-body">이마가 넓은 편이므로 헤어라인에 볼륨을 주거나 뱅 헤어 스타일로 이마를 약간 가려주면 얼굴 균형이 잡힙니다.</div></div>
-          <div class="style-item"><div class="style-item-title">아이라인 강조</div><div class="style-item-body">눈이 크고 선명한 편이므로 아이라인을 적당히 강조하면 카리스마 있는 인상을 연출할 수 있습니다.</div></div>
-          <div class="style-item"><div class="style-item-title">광대 쉐이딩</div><div class="style-item-body">광대뼈가 발달한 경우 살짝 쉐이딩을 넣어 갸름하고 부드러운 인상을 연출하세요.</div></div>
-          <div class="style-item"><div class="style-item-title">누드·코럴 립</div><div class="style-item-body">입술이 도톰한 편이므로 누드·코럴 계열 색상이 잘 어울립니다. 너무 진한 립컬러는 고집스러운 인상을 강화할 수 있습니다.</div></div>
-          <div class="style-item"><div class="style-item-title">골드 액세서리</div><div class="style-item-body">세련된 미니멀 스타일에 골드 액세서리로 포인트를 주면 귀인운이 상승하고 품격 있는 인상을 줄 수 있습니다.</div></div>
-          <div class="style-item"><div class="style-item-title">콧대 하이라이터</div><div class="style-item-body">코 중앙에 하이라이터를 살짝 올려주면 금성 부위가 강조되어 재물운 상승에 도움이 된다고 알려져 있습니다.</div></div>
+          <div class="style-item"><div class="style-item-title">?ㅼ뼱?쇱씤 蹂쇰ⅷ</div><div class="style-item-body">?대쭏媛 ?볦? ?몄씠誘濡??ㅼ뼱?쇱씤??蹂쇰ⅷ??二쇨굅??諭??ㅼ뼱 ?ㅽ??쇰줈 ?대쭏瑜??쎄컙 媛?ㅼ＜硫??쇨뎬 洹좏삎???≫옓?덈떎.</div></div>
+          <div class="style-item"><div class="style-item-title">?꾩씠?쇱씤 媛뺤“</div><div class="style-item-body">?덉씠 ?ш퀬 ?좊챸???몄씠誘濡??꾩씠?쇱씤???곷떦??媛뺤“?섎㈃ 移대━?ㅻ쭏 ?덈뒗 ?몄긽???곗텧?????덉뒿?덈떎.</div></div>
+          <div class="style-item"><div class="style-item-title">愿묐? ?먯씠??/div><div class="style-item-body">愿묐?堉덇? 諛쒕떖??寃쎌슦 ?댁쭩 ?먯씠?⑹쓣 ?ｌ뼱 媛몃쫫?섍퀬 遺?쒕윭???몄긽???곗텧?섏꽭??</div></div>
+          <div class="style-item"><div class="style-item-title">?꾨뱶쨌肄붾윺 由?/div><div class="style-item-body">?낆닠???꾪넱???몄씠誘濡??꾨뱶쨌肄붾윺 怨꾩뿴 ?됱긽?????댁슱由쎈땲?? ?덈Т 吏꾪븳 由쎌뺄?щ뒗 怨좎쭛?ㅻ윭???몄긽??媛뺥솕?????덉뒿?덈떎.</div></div>
+          <div class="style-item"><div class="style-item-title">怨⑤뱶 ?≪꽭?쒕━</div><div class="style-item-body">?몃젴??誘몃땲硫 ?ㅽ??쇱뿉 怨⑤뱶 ?≪꽭?쒕━濡??ъ씤?몃? 二쇰㈃ 洹?몄슫???곸듅?섍퀬 ?덇꺽 ?덈뒗 ?몄긽??以????덉뒿?덈떎.</div></div>
+          <div class="style-item"><div class="style-item-title">肄㏓? ?섏씠?쇱씠??/div><div class="style-item-body">肄?以묒븰???섏씠?쇱씠?곕? ?댁쭩 ?щ젮二쇰㈃ 湲덉꽦 遺?꾧? 媛뺤“?섏뼱 ?щЪ???곸듅???꾩????쒕떎怨??뚮젮???덉뒿?덈떎.</div></div>
         </div>
       </div>
     </div>
 
-    <!-- 광고 ④: 콘텐츠 하단 (결과 읽은 후 체류 중 노출) -->
+    <!-- 愿묎퀬 ?? 肄섑뀗痢??섎떒 (寃곌낵 ?쎌? ??泥대쪟 以??몄텧) -->
     <div class="ad-unit">
-      <span class="ad-label">광고</span>
+      <span class="ad-label">愿묎퀬</span>
       <ins class="adsbygoogle"
            style="display:block"
-           data-ad-client="ca-pub-XXXXXXXXXXXXXXXXX"
+           data-ad-client="ca-pub-9883814622945775"
            data-ad-slot="4444444444"
            data-ad-format="auto"
            data-full-width-responsive="true"></ins>
@@ -639,50 +639,50 @@ img { max-width: 100%; display: block; }
     </div>
 
     <footer class="site-footer">
-      ※ 본 분석은 전통 관상학(인상학), 주역(역학), 풍수지리 등을 종합적으로 참고한 오락·참고용 콘텐츠입니다.<br>
-      실제 미래를 예언하는 것이 아니며, 의료·법률·재정 조언을 대체하지 않습니다.<br>
+      ??蹂?遺꾩꽍? ?꾪넻 愿?곹븰(?몄긽??, 二쇱뿭(??븰), ?띿닔吏由??깆쓣 醫낇빀?곸쑝濡?李멸퀬???ㅻ씫쨌李멸퀬??肄섑뀗痢좎엯?덈떎.<br>
+      ?ㅼ젣 誘몃옒瑜??덉뼵?섎뒗 寃껋씠 ?꾨땲硫? ?섎즺쨌踰뺣쪧쨌?ъ젙 議곗뼵???泥댄븯吏 ?딆뒿?덈떎.<br>
       <div class="footer-links">
-        <button onclick="document.getElementById('privacyModal').classList.add('show')">개인정보처리방침</button>
-        <button onclick="document.getElementById('termsModal').classList.add('show')">이용약관</button>
+        <button onclick="document.getElementById('privacyModal').classList.add('show')">媛쒖씤?뺣낫泥섎━諛⑹묠</button>
+        <button onclick="document.getElementById('termsModal').classList.add('show')">?댁슜?쎄?</button>
       </div>
-      © 2024 관상 분석
+      짤 2024 愿??遺꾩꽍
     </footer>
   </section>
 
 </main>
 
-<!-- 개인정보처리방침 모달 (AdSense 필수) -->
+<!-- 媛쒖씤?뺣낫泥섎━諛⑹묠 紐⑤떖 (AdSense ?꾩닔) -->
 <div class="modal-backdrop" id="privacyModal">
   <div class="modal">
-    <h2>개인정보처리방침</h2>
-    <p>본 사이트(이하 "사이트")는 사용자의 개인정보를 소중히 여기며 관련 법령을 준수합니다.</p>
-    <p><strong>수집하는 정보</strong></p>
+    <h2>媛쒖씤?뺣낫泥섎━諛⑹묠</h2>
+    <p>蹂??ъ씠???댄븯 "?ъ씠??)???ъ슜?먯쓽 媛쒖씤?뺣낫瑜??뚯쨷???ш린硫?愿??踰뺣졊??以?섑빀?덈떎.</p>
+    <p><strong>?섏쭛?섎뒗 ?뺣낫</strong></p>
     <ul>
-      <li>업로드한 사진은 브라우저 내에서만 처리되며 서버로 전송되지 않습니다.</li>
-      <li>Google AdSense는 광고 맞춤 설정을 위해 쿠키를 사용할 수 있습니다.</li>
+      <li>?낅줈?쒗븳 ?ъ쭊? 釉뚮씪?곗? ?댁뿉?쒕쭔 泥섎━?섎ŉ ?쒕쾭濡??꾩넚?섏? ?딆뒿?덈떎.</li>
+      <li>Google AdSense??愿묎퀬 留욎땄 ?ㅼ젙???꾪빐 荑좏궎瑜??ъ슜?????덉뒿?덈떎.</li>
     </ul>
-    <p><strong>Google AdSense 및 쿠키</strong></p>
-    <p>본 사이트는 Google AdSense를 통해 광고를 게재합니다. Google은 광고 게재를 위해 쿠키를 사용하며, 사용자는 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google 광고 설정</a>에서 맞춤 광고를 비활성화할 수 있습니다.</p>
-    <p><strong>제3자 광고</strong></p>
-    <p>제3자 광고 서버 또는 광고 네트워크는 본 사이트에 게재되는 광고에 쿠키나 웹 비콘을 사용할 수 있습니다. 이러한 쿠키에 대한 액세스는 본 사이트에 없으며 각 제3자의 개인정보처리방침이 적용됩니다.</p>
-    <p><strong>문의</strong><br>본 개인정보처리방침에 관한 문의사항은 사이트 관리자에게 연락하십시오.</p>
-    <button class="modal-close" onclick="document.getElementById('privacyModal').classList.remove('show')">닫기</button>
+    <p><strong>Google AdSense 諛?荑좏궎</strong></p>
+    <p>蹂??ъ씠?몃뒗 Google AdSense瑜??듯빐 愿묎퀬瑜?寃뚯옱?⑸땲?? Google? 愿묎퀬 寃뚯옱瑜??꾪빐 荑좏궎瑜??ъ슜?섎ŉ, ?ъ슜?먮뒗 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google 愿묎퀬 ?ㅼ젙</a>?먯꽌 留욎땄 愿묎퀬瑜?鍮꾪솢?깊솕?????덉뒿?덈떎.</p>
+    <p><strong>????愿묎퀬</strong></p>
+    <p>????愿묎퀬 ?쒕쾭 ?먮뒗 愿묎퀬 ?ㅽ듃?뚰겕??蹂??ъ씠?몄뿉 寃뚯옱?섎뒗 愿묎퀬??荑좏궎????鍮꾩퐯???ъ슜?????덉뒿?덈떎. ?대윭??荑좏궎??????≪꽭?ㅻ뒗 蹂??ъ씠?몄뿉 ?놁쑝硫?媛????먯쓽 媛쒖씤?뺣낫泥섎━諛⑹묠???곸슜?⑸땲??</p>
+    <p><strong>臾몄쓽</strong><br>蹂?媛쒖씤?뺣낫泥섎━諛⑹묠??愿??臾몄쓽?ы빆? ?ъ씠??愿由ъ옄?먭쾶 ?곕씫?섏떗?쒖삤.</p>
+    <button class="modal-close" onclick="document.getElementById('privacyModal').classList.remove('show')">?リ린</button>
   </div>
 </div>
 
-<!-- 이용약관 모달 -->
+<!-- ?댁슜?쎄? 紐⑤떖 -->
 <div class="modal-backdrop" id="termsModal">
   <div class="modal">
-    <h2>이용약관</h2>
-    <p>본 사이트가 제공하는 관상 분석 서비스는 <strong>오락 및 참고 목적</strong>으로만 제공됩니다.</p>
+    <h2>?댁슜?쎄?</h2>
+    <p>蹂??ъ씠?멸? ?쒓났?섎뒗 愿??遺꾩꽍 ?쒕퉬?ㅻ뒗 <strong>?ㅻ씫 諛?李멸퀬 紐⑹쟻</strong>?쇰줈留??쒓났?⑸땲??</p>
     <ul>
-      <li>모든 분석 결과는 전통 관상학, 주역 등을 기반으로 한 참고용 콘텐츠입니다.</li>
-      <li>실제 미래 예측, 의료·법률·재정 조언을 대체하지 않습니다.</li>
-      <li>업로드한 사진은 서버에 저장되지 않으며 브라우저를 닫으면 삭제됩니다.</li>
-      <li>본 서비스의 이용으로 발생한 결과에 대해 사이트는 책임을 지지 않습니다.</li>
+      <li>紐⑤뱺 遺꾩꽍 寃곌낵???꾪넻 愿?곹븰, 二쇱뿭 ?깆쓣 湲곕컲?쇰줈 ??李멸퀬??肄섑뀗痢좎엯?덈떎.</li>
+      <li>?ㅼ젣 誘몃옒 ?덉륫, ?섎즺쨌踰뺣쪧쨌?ъ젙 議곗뼵???泥댄븯吏 ?딆뒿?덈떎.</li>
+      <li>?낅줈?쒗븳 ?ъ쭊? ?쒕쾭????λ릺吏 ?딆쑝硫?釉뚮씪?곗?瑜??レ쑝硫???젣?⑸땲??</li>
+      <li>蹂??쒕퉬?ㅼ쓽 ?댁슜?쇰줈 諛쒖깮??寃곌낵??????ъ씠?몃뒗 梨낆엫??吏吏 ?딆뒿?덈떎.</li>
     </ul>
-    <p>서비스를 이용함으로써 위 약관에 동의하는 것으로 간주합니다.</p>
-    <button class="modal-close" onclick="document.getElementById('termsModal').classList.remove('show')">닫기</button>
+    <p>?쒕퉬?ㅻ? ?댁슜?⑥쑝濡쒖뜥 ???쎄????숈쓽?섎뒗 寃껋쑝濡?媛꾩＜?⑸땲??</p>
+    <button class="modal-close" onclick="document.getElementById('termsModal').classList.remove('show')">?リ린</button>
   </div>
 </div>
 
@@ -700,11 +700,11 @@ const changeBtn  = document.getElementById('changeBtn');
 const stepEl     = document.getElementById('loadStep');
 
 const steps = [
-  '이마 · 눈썹 · 눈 분석 중',
-  '코 · 광대 · 귀 분석 중',
-  '입 · 턱 · 인중 분석 중',
-  '주역 괘상 대입 중',
-  '분석 결과 정리 중…'
+  '?대쭏 쨌 ?덉뜾 쨌 ??遺꾩꽍 以?,
+  '肄?쨌 愿묐? 쨌 洹 遺꾩꽍 以?,
+  '??쨌 ??쨌 ?몄쨷 遺꾩꽍 以?,
+  '二쇱뿭 愿섏긽 ???以?,
+  '遺꾩꽍 寃곌낵 ?뺣━ 以묅?
 ];
 
 function loadImage(file) {
@@ -761,25 +761,25 @@ analyzeBtn.addEventListener('click', () => {
     loading.style.display = 'none';
     demoBtn.style.display = '';
     analyzeBtn.disabled = false;
-    notice.textContent = '※ 업로드된 사진을 기반으로 분석하였습니다. 전통 관상학을 참고한 오락·참고용 콘텐츠입니다.';
+    notice.textContent = '???낅줈?쒕맂 ?ъ쭊??湲곕컲?쇰줈 遺꾩꽍?섏??듬땲?? ?꾪넻 愿?곹븰??李멸퀬???ㅻ씫쨌李멸퀬??肄섑뀗痢좎엯?덈떎.';
     showResults();
   }, 2900);
 });
 
 demoBtn.addEventListener('click', () => {
-  notice.textContent = '📋 샘플 분석 — 한국 연예인 인상을 기준으로 작성된 데모 콘텐츠입니다.';
+  notice.textContent = '?뱥 ?섑뵆 遺꾩꽍 ???쒓뎅 ?곗삁???몄긽??湲곗??쇰줈 ?묒꽦???곕え 肄섑뀗痢좎엯?덈떎.';
   showResults();
 });
 
 function showResults() {
   results.style.display = 'block';
-  // 결과 표시 시 광고 ② 노출
+  // 寃곌낵 ?쒖떆 ??愿묎퀬 ???몄텧
   const adMid = document.getElementById('adMid');
   if (adMid) adMid.style.display = 'block';
   results.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-// 모달 배경 클릭 시 닫기
+// 紐⑤떖 諛곌꼍 ?대┃ ???リ린
 document.querySelectorAll('.modal-backdrop').forEach(el => {
   el.addEventListener('click', e => { if (e.target === el) el.classList.remove('show'); });
 });
