@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chowane.github.io/lowkey-physiognomy/sitemap.xml
