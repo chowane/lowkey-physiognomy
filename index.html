@@ -114,6 +114,10 @@ img { max-width: 100%; display: block; }
 .mbti-name { font-size: 0.9rem; color: #C0D4FF; font-weight: 600; margin-bottom: 0.3rem; }
 .mbti-desc { font-size: 0.8rem; color: rgba(170,196,255,0.72); line-height: 1.7; }
 .mbti-reason { font-size: 0.84rem; line-height: 1.95; color: var(--fg); margin-top: 0.6rem; }
+.mbti-indicators { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.9rem 0 0.5rem; }
+.mbti-ind { display: flex; align-items: baseline; gap: 0.6rem; padding: 0.45rem 0.8rem; border-radius: 8px; background: color-mix(in srgb, var(--bg-card) 60%, var(--accent) 10%); }
+.mbti-ind-label { font-size: 0.82rem; font-weight: 700; color: #A8C4FF; white-space: nowrap; min-width: 7rem; }
+.mbti-ind-detail { font-size: 0.78rem; color: var(--fg-muted); line-height: 1.6; }
 
 .hex-box { text-align: center; padding: 1.4rem 0 0.6rem; }
 .hex-name { font-family: 'Noto Serif KR', serif; font-size: 1.7rem; font-weight: 700; color: var(--accent); letter-spacing: 0.15em; }
@@ -511,6 +515,12 @@ function buildAnalysis(m, age) {
     mbti: mbti,
     mbtiName: MBTI_NAMES[mbti]||mbti,
     mbtiDesc: MBTI_DESC[mbti]||'',
+    mbtiIndicators: [
+      {label: eg>0.19?'E · 외향형':'I · 내향형', detail: eg>0.19?'미간 간격이 넓어 에너지를 외부에서 얻고 사교적인 활동을 즐기는 경향':'미간 간격이 좁아 에너지를 내면에서 얻고 혼자만의 시간을 중시하는 경향'},
+      {label: fore>0.22?'N · 직관형':'S · 감각형', detail: fore>0.22?'이마가 발달하여 미래 가능성과 아이디어를 중시하는 직관적 사고 경향':'이마가 균형있어 현실적 사실과 경험을 중시하는 꼼꼼한 감각 경향'},
+      {label: lr>0.42?'F · 감정형':'T · 사고형', detail: lr>0.42?'입술이 풍성하여 사람과의 관계와 감정을 중시하며 공감 능력이 뛰어난 경향':'입술이 단호하여 논리와 객관적 분석을 우선시하는 이성적 판단 경향'},
+      {label: jr>0.88?'J · 판단형':'P · 인식형', detail: jr>0.88?'턱 너비가 넓어 계획적이고 체계적으로 일을 처리하는 결단력 있는 경향':'턱 선이 부드러워 유연하고 자유로운 방식으로 상황에 적응하는 경향'},
+    ],
     hex: HEXAGRAMS[hexIdx],
     wealthTip: nr<0.75?'코가 오뚝하여 금성(金星) 부위가 발달한 상입니다. 콧방울 마사지로 재물 기운을 더욱 활성화하세요.'
       :'콧방울 부위를 매일 아침 부드럽게 마사지하여 금성 부위를 활성화하는 것이 특히 중요합니다.',
@@ -547,9 +557,13 @@ function updateSections(a) {
     +'<div class="sub-row"><p class="sub-row-title">&#128101; 사람들과의 관계</p><p class="sub-row-body">'+a.lateRel+'</p></div>'
     +'<div class="sub-row"><p class="sub-row-title">&#128188; 직업운</p><p class="sub-row-body">'+a.lateJob+'</p></div></div>';
 
+  var indHtml = a.mbtiIndicators.map(function(ind){
+    return '<div class="mbti-ind"><span class="mbti-ind-label">'+ind.label+'</span><span class="mbti-ind-detail">'+ind.detail+'</span></div>';
+  }).join('');
   document.querySelector('#sec2 .sec-body').innerHTML =
     '<div class="mbti-box"><div class="mbti-code">'+a.mbti+'</div>'
     +'<div><div class="mbti-name">'+a.mbtiName+'형</div><div class="mbti-desc">'+a.mbtiDesc+'</div></div></div>'
+    +'<div class="mbti-indicators">'+indHtml+'</div>'
     +'<p class="mbti-reason">얼굴 비율 측정에 기반한 MBTI 예측입니다.'+(a.ageNote?' <strong>'+a.ageNote+'</strong> ·':'')+' 이목구비 비율로 판단한 참고용 결과입니다.</p>'
     +'<p style="font-size:0.74rem;color:var(--fg-light);margin-top:0.6rem;">※ 외형적 특징을 기반으로 한 참고용 예측입니다. 정확한 MBTI는 공식 검사를 이용하세요.</p>';
 
