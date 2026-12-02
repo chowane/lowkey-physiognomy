@@ -442,16 +442,17 @@ function getMeasurements(landmarks) {
   var faceH = Math.abs(chinBot - noseTop) || 1;
   var lEyeW = Math.abs(p[39].x-p[36].x), rEyeW = Math.abs(p[45].x-p[42].x);
   var eyeW  = (lEyeW+rEyeW)/2 || 1;
+  var r = function(v){ return Math.round(v*1000)/1000; };
   return {
-    foreheadR: Math.abs(browTop-noseTop)/faceH,
-    lowerR:    Math.abs(chinBot-noseBot)/faceH,
-    noseR:     Math.abs(p[35].x-p[31].x)/(Math.abs(p[33].y-p[27].y)||1),
-    eyeR:      eyeW/faceW,
-    eyeGapR:   Math.abs(p[42].x-p[39].x)/faceW,
-    browR:     ((Math.abs(p[21].x-p[17].x)+Math.abs(p[26].x-p[22].x))/2)/eyeW,
-    jawR:      Math.abs(p[16].x-p[0].x)/(Math.abs(p[14].x-p[2].x)||1),
-    lipR:      Math.abs(p[54].x-p[48].x)/faceW,
-    philtrum:  Math.abs(p[51].y-p[33].y),
+    foreheadR: r(Math.abs(browTop-noseTop)/faceH),
+    lowerR:    r(Math.abs(chinBot-noseBot)/faceH),
+    noseR:     r(Math.abs(p[35].x-p[31].x)/(Math.abs(p[33].y-p[27].y)||1)),
+    eyeR:      r(eyeW/faceW),
+    eyeGapR:   r(Math.abs(p[42].x-p[39].x)/faceW),
+    browR:     r(((Math.abs(p[21].x-p[17].x)+Math.abs(p[26].x-p[22].x))/2)/eyeW),
+    jawR:      r(Math.abs(p[16].x-p[0].x)/(Math.abs(p[14].x-p[2].x)||1)),
+    lipR:      r(Math.abs(p[54].x-p[48].x)/faceW),
+    philtrum:  r(Math.abs(p[51].y-p[33].y)),
   };
 }
 
